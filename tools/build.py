@@ -1,12 +1,16 @@
-"""Build the GitHub catalog and offline explorer. Python 3.10+, standard library."""
+"""Build the catalog, model reference and offline explorer with Python 3.10+."""
 import argparse
 import csv
 import html
 import json
 import re
+import sys
 from collections import defaultdict
 from pathlib import Path
 from urllib.parse import urlparse
+
+sys.dont_write_bytecode = True
+from compare import compare
 
 ROOT = Path(__file__).resolve().parents[1]
 FIELDS = ["layer", "name", "form", "url", "use", "check"]
@@ -53,6 +57,7 @@ def load_rows():
 
 
 def pages(rows):
+    yield from compare(rows)
     groups = defaultdict(list)
     for row in rows:
         groups[row["layer"]].append(row)
@@ -89,7 +94,7 @@ def main():
                 raise SystemExit(f"Run python tools/build.py to refresh {name}")
         else:
             path.write_text(result, encoding="utf-8", newline="\n")
-    print(f"Validated {len(rows)} unique entries and both catalog views.")
+    print(f"Validated {len(rows)} unique entries, both catalog views and the model comparison.")
 
 
 if __name__ == "__main__":

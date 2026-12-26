@@ -47,6 +47,7 @@ def check_example():
         head, row = list(csv.reader(src))
         require(len(head) == len(row) and row[0] == case["case_id"], "Check score sheet")
     ElementTree.parse(ROOT / "assets/field-guide.svg")
+    ElementTree.parse(ROOT / "assets/models.svg")
     print("Checked synthetic example, score sheet and SVG structure.")
 
 

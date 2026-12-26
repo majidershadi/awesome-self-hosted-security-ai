@@ -1,0 +1,28 @@
+group,model_id,role,input_tokens,stored_values,license,revision
+Security and evidence review,cisco-ai/SecureBERT2.0-NER,Entity extraction,8192,149613323,apache-2.0,792db5b533118afee8c3fab86db119d09ab77ff6
+Security and evidence review,protectai/deberta-v3-base-prompt-injection-v2,Prompt screening,512,184423682,apache-2.0,90c9989b1a342275dd0d1a95aad283c04e075671
+Security and evidence review,ibm-granite/granite-guardian-3.2-3b-a800m,Passage relevance,131072,3298793472,apache-2.0,3de033d89b499a18d9a573b5192bf3b967ef48c5
+Security and evidence review,ibm-granite/granite-guardian-3.3-8b,Claim support,131072,8170864640,apache-2.0,b3421eda4ba6fc9f9a71121d7e62de08827469a4
+Security and evidence review,openai/gpt-oss-safeguard-20b,Policy review,131072,20914757184,apache-2.0,8a11e17b25c973a24099d4016bf2e17dd7ec1574
+Generation and case summaries,ibm-granite/granite-4.0-micro,Brief handovers,131072,3402836480,apache-2.0,56111ae135df9c53a78c99028e7bc24035a9e979
+Generation and case summaries,microsoft/Phi-4-mini-instruct,Ticket summaries,131072,3836021760,mit,cfbefacb99257ffa30c83adab238a50856ac3083
+Generation and case summaries,Qwen/Qwen3-4B-Instruct-2507,Structured notes,262144,4022468096,apache-2.0,cdbee75f17c01a7cc42f958dc650907174af0554
+Generation and case summaries,google/gemma-4-E2B-it,Screenshot review,131072,5123178051,apache-2.0,4adf15748de9e1a0097b6274cee9c15836c41c37
+Generation and case summaries,ibm-granite/granite-4.0-h-tiny,Case handovers,131072,6939037248,apache-2.0,791e0d3d28c86e106c9b6e0b4cecdee0375b6124
+Generation and case summaries,google/gemma-4-E4B-it,Image and text notes,131072,7996156490,apache-2.0,4ecc2ba63bcac23ba4a767fc87025b1450f84c9c
+Generation and case summaries,Qwen/Qwen3.5-9B,Dashboard context,262144,9653104368,apache-2.0,c202236235762e1c871ad0ccb60c8ee5ba337b9a
+Generation and case summaries,openai/gpt-oss-20b,Evidence synthesis,131072,20914757184,apache-2.0,6cee5e81ee83917806bbde320786a8fb61efebee
+Generation and case summaries,google/gemma-4-26B-A4B-it,Mixed evidence,262144,25805936206,apache-2.0,4d7ae4984b7db7de8f8457170b3f1a419ee76d52
+Generation and case summaries,Qwen/Qwen3.8-27B,Report drafting,262144,27781427952,apache-2.0,37561816e66b5b9153b1b64c10968c18c1e6f4a0
+Generation and case summaries,ibm-granite/granite-4.0-h-small,Long case histories,131072,32207337984,apache-2.0,b8c0982bab7fde4eb48110f5a069527c008fab39
+Generation and case summaries,openai/gpt-oss-120b,Complex reviews,131072,116829156672,apache-2.0,b5c939de8f754692c1647ca79fbf85e8c1e70f8a
+Retrieval and ranking,sentence-transformers/all-MiniLM-L6-v2,Short ticket search,256,22713728,apache-2.0,1110a243fdf4706b3f48f1d95db1a4f5529b4d41
+Retrieval and ranking,BAAI/bge-small-en-v1.5,English runbooks,512,33360512,mit,5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+Retrieval and ranking,sentence-transformers/all-mpnet-base-v2,Similar incidents,384,109486978,apache-2.0,e8c3b32edf5434bc2275fc9bab85f82640a19130
+Retrieval and ranking,BAAI/bge-base-en-v1.5,Passage search,512,109482752,mit,a5beb1e3e68b9ab74eb54cfd186867f64f240e1a
+Retrieval and ranking,intfloat/multilingual-e5-small,Cross-language search,512,117654272,mit,614241f622f53c4eeff9890bdc4f31cfecc418b3
+Retrieval and ranking,ibm-granite/granite-embedding-278m-multilingual,Multilingual notes,512,278043648,apache-2.0,a9cb5338491faf32b73dd17b714a31821c021bbf
+Retrieval and ranking,Qwen/Qwen3-Embedding-0.6B,Document retrieval,32768,595776512,apache-2.0,97b0c614be4d77ee51c0cef4e5f07c00f9eb65b3
+Retrieval and ranking,Qwen/Qwen3-Embedding-4B,Long document search,32768,4021774336,apache-2.0,5cf2132abc99cad020ac570b19d031efec650f2b
+Retrieval and ranking,Qwen/Qwen3-Reranker-0.6B,Passage reranking,32768,595776512,apache-2.0,e61197ed45024b0ed8a2d74b80b4d909f1255473
+Retrieval and ranking,Qwen/Qwen3-Reranker-4B,Candidate ranking,32768,4021784576,apache-2.0,22e683669bc0f0bd69640a1354a6d0aebcfeede5

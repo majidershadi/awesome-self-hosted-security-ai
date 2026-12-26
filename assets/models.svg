@@ -1,0 +1,280 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1739" viewBox="0 0 1440 1739" role="img" aria-labelledby="title desc">
+<title id="title">27 local models for security teams</title>
+<desc id="desc">Published input limits, projected raw weight storage, suggested tasks and licenses. A text equivalent is in guides/models.md.</desc>
+<rect width="100%" height="100%" fill="#102b33"/>
+<g font-family="Arial, Helvetica, sans-serif">
+<text x="32" y="127" text-anchor="start" font-weight="700" font-size="124" fill="#c8f589">27</text>
+<text x="205" y="79" text-anchor="start" font-weight="700" font-size="54" fill="#f7faf6">Local models for security teams</text>
+<text x="207" y="123" text-anchor="start" font-weight="400" font-size="27" fill="#b9d8d8">Incident review, report drafting and evidence retrieval</text>
+<g transform="translate(1264 60)" fill="none" stroke="#62ccba" stroke-width="2">
+<path d="M-94 0l94 43 94-43-94-43Z" fill="#174b53"/>
+<path d="M-94 16l94 43 94-43-94-43Z" fill="#174b53"/>
+<path d="M-94 32l94 43 94-43-94-43Z" fill="#174b53"/>
+<path d="M-94 48l94 43 94-43-94-43Z" fill="#174b53"/>
+<path d="M-94 0 0-43 94 0 0 43Z" fill="#c8f589" stroke="#c8f589"/>
+<path d="M-28-9 0-19 28-9Q29 9 0 21Q-29 9-28-9Z M-12-2-3 6 13-7" stroke-width="4" stroke="#113943"/></g>
+<rect y="166" width="1440" height="54" fill="#1c4451"/>
+<text x="32" y="200" text-anchor="start" font-weight="700" font-size="19" fill="#fff">#</text>
+<text x="82" y="200" text-anchor="start" font-weight="700" font-size="19" fill="#ffffff">Model</text>
+<text x="509" y="200" text-anchor="end" font-weight="700" font-size="19" fill="#ffffff">Values</text>
+<text x="664" y="200" text-anchor="end" font-weight="700" font-size="19" fill="#ffffff">Tokens</text>
+<text x="814" y="200" text-anchor="end" font-weight="700" font-size="19" fill="#ffffff">4-bit GiB</text>
+<text x="963" y="200" text-anchor="end" font-weight="700" font-size="19" fill="#ffffff">16-bit GiB</text>
+<text x="1004" y="200" text-anchor="start" font-weight="700" font-size="19" fill="#ffffff">Example use</text>
+<text x="1410" y="200" text-anchor="end" font-weight="700" font-size="19" fill="#ffffff">License</text>
+<rect y="220" width="1440" height="54" fill="#c1eee6"/>
+<text x="32" y="255" text-anchor="start" font-weight="700" font-size="21" fill="#116659">01   /   SECURITY AND EVIDENCE REVIEW</text>
+<text x="1410" y="255" text-anchor="end" font-weight="700" font-size="19" fill="#116659">5 models</text>
+<rect y="274" width="1440" height="46" fill="#ffffff"/>
+<text x="32" y="304" text-anchor="start" font-weight="400" font-size="17" fill="#526b78">01</text>
+<text x="82" y="304" text-anchor="start" font-weight="700" font-size="20" fill="#183642">SecureBERT 2.0 NER</text>
+<text x="509" y="304" text-anchor="end" font-weight="400" font-size="20" fill="#183642">149.6M</text>
+<text x="664" y="304" text-anchor="end" font-weight="400" font-size="20" fill="#183642">8,192</text>
+<text x="814" y="304" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">0.07</text>
+<text x="963" y="304" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">0.28</text>
+<text x="1004" y="304" text-anchor="start" font-weight="400" font-size="20" fill="#183642">Entity extraction</text>
+<text x="1410" y="304" text-anchor="end" font-weight="400" font-size="20" fill="#183642">Apache 2.0</text>
+<rect y="320" width="1440" height="46" fill="#f0f5f7"/>
+<text x="32" y="350" text-anchor="start" font-weight="400" font-size="17" fill="#526b78">02</text>
+<text x="82" y="350" text-anchor="start" font-weight="700" font-size="20" fill="#183642">ProtectAI DeBERTa v2</text>
+<text x="509" y="350" text-anchor="end" font-weight="400" font-size="20" fill="#183642">184.4M</text>
+<text x="664" y="350" text-anchor="end" font-weight="400" font-size="20" fill="#183642">512</text>
+<text x="814" y="350" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">0.09</text>
+<text x="963" y="350" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">0.34</text>
+<text x="1004" y="350" text-anchor="start" font-weight="400" font-size="20" fill="#183642">Prompt screening</text>
+<text x="1410" y="350" text-anchor="end" font-weight="400" font-size="20" fill="#183642">Apache 2.0</text>
+<rect y="366" width="1440" height="46" fill="#ffffff"/>
+<text x="32" y="396" text-anchor="start" font-weight="400" font-size="17" fill="#526b78">03</text>
+<text x="82" y="396" text-anchor="start" font-weight="700" font-size="20" fill="#183642">Granite Guardian 3.2 3B-A800M</text>
+<text x="509" y="396" text-anchor="end" font-weight="400" font-size="20" fill="#183642">3.30B</text>
+<text x="664" y="396" text-anchor="end" font-weight="400" font-size="20" fill="#183642">131,072</text>
+<text x="814" y="396" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">1.54</text>
+<text x="963" y="396" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">6.14</text>
+<text x="1004" y="396" text-anchor="start" font-weight="400" font-size="20" fill="#183642">Passage relevance</text>
+<text x="1410" y="396" text-anchor="end" font-weight="400" font-size="20" fill="#183642">Apache 2.0</text>
+<rect y="412" width="1440" height="46" fill="#f0f5f7"/>
+<text x="32" y="442" text-anchor="start" font-weight="400" font-size="17" fill="#526b78">04</text>
+<text x="82" y="442" text-anchor="start" font-weight="700" font-size="20" fill="#183642">Granite Guardian 3.3 8B</text>
+<text x="509" y="442" text-anchor="end" font-weight="400" font-size="20" fill="#183642">8.17B</text>
+<text x="664" y="442" text-anchor="end" font-weight="400" font-size="20" fill="#183642">131,072</text>
+<text x="814" y="442" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">3.80</text>
+<text x="963" y="442" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">15.22</text>
+<text x="1004" y="442" text-anchor="start" font-weight="400" font-size="20" fill="#183642">Claim support</text>
+<text x="1410" y="442" text-anchor="end" font-weight="400" font-size="20" fill="#183642">Apache 2.0</text>
+<rect y="458" width="1440" height="46" fill="#ffffff"/>
+<text x="32" y="488" text-anchor="start" font-weight="400" font-size="17" fill="#526b78">05</text>
+<text x="82" y="488" text-anchor="start" font-weight="700" font-size="20" fill="#183642">gpt-oss-safeguard-20b</text>
+<text x="509" y="488" text-anchor="end" font-weight="400" font-size="20" fill="#183642">20.91B</text>
+<text x="664" y="488" text-anchor="end" font-weight="400" font-size="20" fill="#183642">131,072</text>
+<text x="814" y="488" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">9.74</text>
+<text x="963" y="488" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">38.96</text>
+<text x="1004" y="488" text-anchor="start" font-weight="400" font-size="20" fill="#183642">Policy review</text>
+<text x="1410" y="488" text-anchor="end" font-weight="400" font-size="20" fill="#183642">Apache 2.0</text>
+<rect y="504" width="1440" height="54" fill="#d5e5fc"/>
+<text x="32" y="539" text-anchor="start" font-weight="700" font-size="21" fill="#214d84">02   /   GENERATION AND CASE SUMMARIES</text>
+<text x="1410" y="539" text-anchor="end" font-weight="700" font-size="19" fill="#214d84">12 models</text>
+<rect y="558" width="1440" height="46" fill="#ffffff"/>
+<text x="32" y="588" text-anchor="start" font-weight="400" font-size="17" fill="#526b78">06</text>
+<text x="82" y="588" text-anchor="start" font-weight="700" font-size="20" fill="#183642">Granite 4.0 Micro</text>
+<text x="509" y="588" text-anchor="end" font-weight="400" font-size="20" fill="#183642">3.40B</text>
+<text x="664" y="588" text-anchor="end" font-weight="400" font-size="20" fill="#183642">131,072</text>
+<text x="814" y="588" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">1.58</text>
+<text x="963" y="588" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">6.34</text>
+<text x="1004" y="588" text-anchor="start" font-weight="400" font-size="20" fill="#183642">Brief handovers</text>
+<text x="1410" y="588" text-anchor="end" font-weight="400" font-size="20" fill="#183642">Apache 2.0</text>
+<rect y="604" width="1440" height="46" fill="#f0f5f7"/>
+<text x="32" y="634" text-anchor="start" font-weight="400" font-size="17" fill="#526b78">07</text>
+<text x="82" y="634" text-anchor="start" font-weight="700" font-size="20" fill="#183642">Phi-4 Mini Instruct</text>
+<text x="509" y="634" text-anchor="end" font-weight="400" font-size="20" fill="#183642">3.84B</text>
+<text x="664" y="634" text-anchor="end" font-weight="400" font-size="20" fill="#183642">131,072</text>
+<text x="814" y="634" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">1.79</text>
+<text x="963" y="634" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">7.15</text>
+<text x="1004" y="634" text-anchor="start" font-weight="400" font-size="20" fill="#183642">Ticket summaries</text>
+<text x="1410" y="634" text-anchor="end" font-weight="400" font-size="20" fill="#183642">MIT</text>
+<rect y="650" width="1440" height="46" fill="#ffffff"/>
+<text x="32" y="680" text-anchor="start" font-weight="400" font-size="17" fill="#526b78">08</text>
+<text x="82" y="680" text-anchor="start" font-weight="700" font-size="20" fill="#183642">Qwen3 4B Instruct 2507</text>
+<text x="509" y="680" text-anchor="end" font-weight="400" font-size="20" fill="#183642">4.02B</text>
+<text x="664" y="680" text-anchor="end" font-weight="400" font-size="20" fill="#183642">262,144</text>
+<text x="814" y="680" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">1.87</text>
+<text x="963" y="680" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">7.49</text>
+<text x="1004" y="680" text-anchor="start" font-weight="400" font-size="20" fill="#183642">Structured notes</text>
+<text x="1410" y="680" text-anchor="end" font-weight="400" font-size="20" fill="#183642">Apache 2.0</text>
+<rect y="696" width="1440" height="46" fill="#f0f5f7"/>
+<text x="32" y="726" text-anchor="start" font-weight="400" font-size="17" fill="#526b78">09</text>
+<text x="82" y="726" text-anchor="start" font-weight="700" font-size="20" fill="#183642">Gemma 4 E2B IT</text>
+<text x="509" y="726" text-anchor="end" font-weight="400" font-size="20" fill="#183642">5.12B</text>
+<text x="664" y="726" text-anchor="end" font-weight="400" font-size="20" fill="#183642">131,072</text>
+<text x="814" y="726" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">2.39</text>
+<text x="963" y="726" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">9.54</text>
+<text x="1004" y="726" text-anchor="start" font-weight="400" font-size="20" fill="#183642">Screenshot review</text>
+<text x="1410" y="726" text-anchor="end" font-weight="400" font-size="20" fill="#183642">Apache 2.0</text>
+<rect y="742" width="1440" height="46" fill="#ffffff"/>
+<text x="32" y="772" text-anchor="start" font-weight="400" font-size="17" fill="#526b78">10</text>
+<text x="82" y="772" text-anchor="start" font-weight="700" font-size="20" fill="#183642">Granite 4.0 H Tiny</text>
+<text x="509" y="772" text-anchor="end" font-weight="400" font-size="20" fill="#183642">6.94B</text>
+<text x="664" y="772" text-anchor="end" font-weight="400" font-size="20" fill="#183642">131,072</text>
+<text x="814" y="772" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">3.23</text>
+<text x="963" y="772" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">12.92</text>
+<text x="1004" y="772" text-anchor="start" font-weight="400" font-size="20" fill="#183642">Case handovers</text>
+<text x="1410" y="772" text-anchor="end" font-weight="400" font-size="20" fill="#183642">Apache 2.0</text>
+<rect y="788" width="1440" height="46" fill="#f0f5f7"/>
+<text x="32" y="818" text-anchor="start" font-weight="400" font-size="17" fill="#526b78">11</text>
+<text x="82" y="818" text-anchor="start" font-weight="700" font-size="20" fill="#183642">Gemma 4 E4B IT</text>
+<text x="509" y="818" text-anchor="end" font-weight="400" font-size="20" fill="#183642">8.00B</text>
+<text x="664" y="818" text-anchor="end" font-weight="400" font-size="20" fill="#183642">131,072</text>
+<text x="814" y="818" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">3.72</text>
+<text x="963" y="818" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">14.89</text>
+<text x="1004" y="818" text-anchor="start" font-weight="400" font-size="20" fill="#183642">Image and text notes</text>
+<text x="1410" y="818" text-anchor="end" font-weight="400" font-size="20" fill="#183642">Apache 2.0</text>
+<rect y="834" width="1440" height="46" fill="#ffffff"/>
+<text x="32" y="864" text-anchor="start" font-weight="400" font-size="17" fill="#526b78">12</text>
+<text x="82" y="864" text-anchor="start" font-weight="700" font-size="20" fill="#183642">Qwen3.5 9B</text>
+<text x="509" y="864" text-anchor="end" font-weight="400" font-size="20" fill="#183642">9.65B</text>
+<text x="664" y="864" text-anchor="end" font-weight="400" font-size="20" fill="#183642">262,144</text>
+<text x="814" y="864" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">4.50</text>
+<text x="963" y="864" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">17.98</text>
+<text x="1004" y="864" text-anchor="start" font-weight="400" font-size="20" fill="#183642">Dashboard context</text>
+<text x="1410" y="864" text-anchor="end" font-weight="400" font-size="20" fill="#183642">Apache 2.0</text>
+<rect y="880" width="1440" height="46" fill="#f0f5f7"/>
+<text x="32" y="910" text-anchor="start" font-weight="400" font-size="17" fill="#526b78">13</text>
+<text x="82" y="910" text-anchor="start" font-weight="700" font-size="20" fill="#183642">gpt-oss-20b</text>
+<text x="509" y="910" text-anchor="end" font-weight="400" font-size="20" fill="#183642">20.91B</text>
+<text x="664" y="910" text-anchor="end" font-weight="400" font-size="20" fill="#183642">131,072</text>
+<text x="814" y="910" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">9.74</text>
+<text x="963" y="910" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">38.96</text>
+<text x="1004" y="910" text-anchor="start" font-weight="400" font-size="20" fill="#183642">Evidence synthesis</text>
+<text x="1410" y="910" text-anchor="end" font-weight="400" font-size="20" fill="#183642">Apache 2.0</text>
+<rect y="926" width="1440" height="46" fill="#ffffff"/>
+<text x="32" y="956" text-anchor="start" font-weight="400" font-size="17" fill="#526b78">14</text>
+<text x="82" y="956" text-anchor="start" font-weight="700" font-size="20" fill="#183642">Gemma 4 26B A4B IT</text>
+<text x="509" y="956" text-anchor="end" font-weight="400" font-size="20" fill="#183642">25.81B</text>
+<text x="664" y="956" text-anchor="end" font-weight="400" font-size="20" fill="#183642">262,144</text>
+<text x="814" y="956" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">12.02</text>
+<text x="963" y="956" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">48.07</text>
+<text x="1004" y="956" text-anchor="start" font-weight="400" font-size="20" fill="#183642">Mixed evidence</text>
+<text x="1410" y="956" text-anchor="end" font-weight="400" font-size="20" fill="#183642">Apache 2.0</text>
+<rect y="972" width="1440" height="46" fill="#f0f5f7"/>
+<text x="32" y="1002" text-anchor="start" font-weight="400" font-size="17" fill="#526b78">15</text>
+<text x="82" y="1002" text-anchor="start" font-weight="700" font-size="20" fill="#183642">Qwen3.8 27B</text>
+<text x="509" y="1002" text-anchor="end" font-weight="400" font-size="20" fill="#183642">27.78B</text>
+<text x="664" y="1002" text-anchor="end" font-weight="400" font-size="20" fill="#183642">262,144</text>
+<text x="814" y="1002" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">12.94</text>
+<text x="963" y="1002" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">51.75</text>
+<text x="1004" y="1002" text-anchor="start" font-weight="400" font-size="20" fill="#183642">Report drafting</text>
+<text x="1410" y="1002" text-anchor="end" font-weight="400" font-size="20" fill="#183642">Apache 2.0</text>
+<rect y="1018" width="1440" height="46" fill="#ffffff"/>
+<text x="32" y="1048" text-anchor="start" font-weight="400" font-size="17" fill="#526b78">16</text>
+<text x="82" y="1048" text-anchor="start" font-weight="700" font-size="20" fill="#183642">Granite 4.0 H Small</text>
+<text x="509" y="1048" text-anchor="end" font-weight="400" font-size="20" fill="#183642">32.21B</text>
+<text x="664" y="1048" text-anchor="end" font-weight="400" font-size="20" fill="#183642">131,072</text>
+<text x="814" y="1048" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">15.00</text>
+<text x="963" y="1048" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">59.99</text>
+<text x="1004" y="1048" text-anchor="start" font-weight="400" font-size="20" fill="#183642">Long case histories</text>
+<text x="1410" y="1048" text-anchor="end" font-weight="400" font-size="20" fill="#183642">Apache 2.0</text>
+<rect y="1064" width="1440" height="46" fill="#f0f5f7"/>
+<text x="32" y="1094" text-anchor="start" font-weight="400" font-size="17" fill="#526b78">17</text>
+<text x="82" y="1094" text-anchor="start" font-weight="700" font-size="20" fill="#183642">gpt-oss-120b</text>
+<text x="509" y="1094" text-anchor="end" font-weight="400" font-size="20" fill="#183642">116.83B</text>
+<text x="664" y="1094" text-anchor="end" font-weight="400" font-size="20" fill="#183642">131,072</text>
+<text x="814" y="1094" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">54.40</text>
+<text x="963" y="1094" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">217.61</text>
+<text x="1004" y="1094" text-anchor="start" font-weight="400" font-size="20" fill="#183642">Complex reviews</text>
+<text x="1410" y="1094" text-anchor="end" font-weight="400" font-size="20" fill="#183642">Apache 2.0</text>
+<rect y="1110" width="1440" height="54" fill="#e6dffb"/>
+<text x="32" y="1145" text-anchor="start" font-weight="700" font-size="21" fill="#583989">03   /   RETRIEVAL AND RANKING</text>
+<text x="1410" y="1145" text-anchor="end" font-weight="700" font-size="19" fill="#583989">10 models</text>
+<rect y="1164" width="1440" height="46" fill="#ffffff"/>
+<text x="32" y="1194" text-anchor="start" font-weight="400" font-size="17" fill="#526b78">18</text>
+<text x="82" y="1194" text-anchor="start" font-weight="700" font-size="20" fill="#183642">all-MiniLM-L6-v2</text>
+<text x="509" y="1194" text-anchor="end" font-weight="400" font-size="20" fill="#183642">22.7M</text>
+<text x="664" y="1194" text-anchor="end" font-weight="400" font-size="20" fill="#183642">256</text>
+<text x="814" y="1194" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">0.01</text>
+<text x="963" y="1194" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">0.04</text>
+<text x="1004" y="1194" text-anchor="start" font-weight="400" font-size="20" fill="#183642">Short ticket search</text>
+<text x="1410" y="1194" text-anchor="end" font-weight="400" font-size="20" fill="#183642">Apache 2.0</text>
+<rect y="1210" width="1440" height="46" fill="#f0f5f7"/>
+<text x="32" y="1240" text-anchor="start" font-weight="400" font-size="17" fill="#526b78">19</text>
+<text x="82" y="1240" text-anchor="start" font-weight="700" font-size="20" fill="#183642">BGE Small EN v1.5</text>
+<text x="509" y="1240" text-anchor="end" font-weight="400" font-size="20" fill="#183642">33.4M</text>
+<text x="664" y="1240" text-anchor="end" font-weight="400" font-size="20" fill="#183642">512</text>
+<text x="814" y="1240" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">0.02</text>
+<text x="963" y="1240" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">0.06</text>
+<text x="1004" y="1240" text-anchor="start" font-weight="400" font-size="20" fill="#183642">English runbooks</text>
+<text x="1410" y="1240" text-anchor="end" font-weight="400" font-size="20" fill="#183642">MIT</text>
+<rect y="1256" width="1440" height="46" fill="#ffffff"/>
+<text x="32" y="1286" text-anchor="start" font-weight="400" font-size="17" fill="#526b78">20</text>
+<text x="82" y="1286" text-anchor="start" font-weight="700" font-size="20" fill="#183642">all-mpnet-base-v2</text>
+<text x="509" y="1286" text-anchor="end" font-weight="400" font-size="20" fill="#183642">109.5M</text>
+<text x="664" y="1286" text-anchor="end" font-weight="400" font-size="20" fill="#183642">384</text>
+<text x="814" y="1286" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">0.05</text>
+<text x="963" y="1286" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">0.20</text>
+<text x="1004" y="1286" text-anchor="start" font-weight="400" font-size="20" fill="#183642">Similar incidents</text>
+<text x="1410" y="1286" text-anchor="end" font-weight="400" font-size="20" fill="#183642">Apache 2.0</text>
+<rect y="1302" width="1440" height="46" fill="#f0f5f7"/>
+<text x="32" y="1332" text-anchor="start" font-weight="400" font-size="17" fill="#526b78">21</text>
+<text x="82" y="1332" text-anchor="start" font-weight="700" font-size="20" fill="#183642">BGE Base EN v1.5</text>
+<text x="509" y="1332" text-anchor="end" font-weight="400" font-size="20" fill="#183642">109.5M</text>
+<text x="664" y="1332" text-anchor="end" font-weight="400" font-size="20" fill="#183642">512</text>
+<text x="814" y="1332" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">0.05</text>
+<text x="963" y="1332" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">0.20</text>
+<text x="1004" y="1332" text-anchor="start" font-weight="400" font-size="20" fill="#183642">Passage search</text>
+<text x="1410" y="1332" text-anchor="end" font-weight="400" font-size="20" fill="#183642">MIT</text>
+<rect y="1348" width="1440" height="46" fill="#ffffff"/>
+<text x="32" y="1378" text-anchor="start" font-weight="400" font-size="17" fill="#526b78">22</text>
+<text x="82" y="1378" text-anchor="start" font-weight="700" font-size="20" fill="#183642">Multilingual E5 Small</text>
+<text x="509" y="1378" text-anchor="end" font-weight="400" font-size="20" fill="#183642">117.7M</text>
+<text x="664" y="1378" text-anchor="end" font-weight="400" font-size="20" fill="#183642">512</text>
+<text x="814" y="1378" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">0.05</text>
+<text x="963" y="1378" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">0.22</text>
+<text x="1004" y="1378" text-anchor="start" font-weight="400" font-size="20" fill="#183642">Cross-language search</text>
+<text x="1410" y="1378" text-anchor="end" font-weight="400" font-size="20" fill="#183642">MIT</text>
+<rect y="1394" width="1440" height="46" fill="#f0f5f7"/>
+<text x="32" y="1424" text-anchor="start" font-weight="400" font-size="17" fill="#526b78">23</text>
+<text x="82" y="1424" text-anchor="start" font-weight="700" font-size="20" fill="#183642">Granite Embedding 278M</text>
+<text x="509" y="1424" text-anchor="end" font-weight="400" font-size="20" fill="#183642">278.0M</text>
+<text x="664" y="1424" text-anchor="end" font-weight="400" font-size="20" fill="#183642">512</text>
+<text x="814" y="1424" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">0.13</text>
+<text x="963" y="1424" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">0.52</text>
+<text x="1004" y="1424" text-anchor="start" font-weight="400" font-size="20" fill="#183642">Multilingual notes</text>
+<text x="1410" y="1424" text-anchor="end" font-weight="400" font-size="20" fill="#183642">Apache 2.0</text>
+<rect y="1440" width="1440" height="46" fill="#ffffff"/>
+<text x="32" y="1470" text-anchor="start" font-weight="400" font-size="17" fill="#526b78">24</text>
+<text x="82" y="1470" text-anchor="start" font-weight="700" font-size="20" fill="#183642">Qwen3 Embedding 0.6B</text>
+<text x="509" y="1470" text-anchor="end" font-weight="400" font-size="20" fill="#183642">595.8M</text>
+<text x="664" y="1470" text-anchor="end" font-weight="400" font-size="20" fill="#183642">32,768</text>
+<text x="814" y="1470" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">0.28</text>
+<text x="963" y="1470" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">1.11</text>
+<text x="1004" y="1470" text-anchor="start" font-weight="400" font-size="20" fill="#183642">Document retrieval</text>
+<text x="1410" y="1470" text-anchor="end" font-weight="400" font-size="20" fill="#183642">Apache 2.0</text>
+<rect y="1486" width="1440" height="46" fill="#f0f5f7"/>
+<text x="32" y="1516" text-anchor="start" font-weight="400" font-size="17" fill="#526b78">25</text>
+<text x="82" y="1516" text-anchor="start" font-weight="700" font-size="20" fill="#183642">Qwen3 Embedding 4B</text>
+<text x="509" y="1516" text-anchor="end" font-weight="400" font-size="20" fill="#183642">4.02B</text>
+<text x="664" y="1516" text-anchor="end" font-weight="400" font-size="20" fill="#183642">32,768</text>
+<text x="814" y="1516" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">1.87</text>
+<text x="963" y="1516" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">7.49</text>
+<text x="1004" y="1516" text-anchor="start" font-weight="400" font-size="20" fill="#183642">Long document search</text>
+<text x="1410" y="1516" text-anchor="end" font-weight="400" font-size="20" fill="#183642">Apache 2.0</text>
+<rect y="1532" width="1440" height="46" fill="#ffffff"/>
+<text x="32" y="1562" text-anchor="start" font-weight="400" font-size="17" fill="#526b78">26</text>
+<text x="82" y="1562" text-anchor="start" font-weight="700" font-size="20" fill="#183642">Qwen3 Reranker 0.6B</text>
+<text x="509" y="1562" text-anchor="end" font-weight="400" font-size="20" fill="#183642">595.8M</text>
+<text x="664" y="1562" text-anchor="end" font-weight="400" font-size="20" fill="#183642">32,768</text>
+<text x="814" y="1562" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">0.28</text>
+<text x="963" y="1562" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">1.11</text>
+<text x="1004" y="1562" text-anchor="start" font-weight="400" font-size="20" fill="#183642">Passage reranking</text>
+<text x="1410" y="1562" text-anchor="end" font-weight="400" font-size="20" fill="#183642">Apache 2.0</text>
+<rect y="1578" width="1440" height="46" fill="#f0f5f7"/>
+<text x="32" y="1608" text-anchor="start" font-weight="400" font-size="17" fill="#526b78">27</text>
+<text x="82" y="1608" text-anchor="start" font-weight="700" font-size="20" fill="#183642">Qwen3 Reranker 4B</text>
+<text x="509" y="1608" text-anchor="end" font-weight="400" font-size="20" fill="#183642">4.02B</text>
+<text x="664" y="1608" text-anchor="end" font-weight="400" font-size="20" fill="#183642">32,768</text>
+<text x="814" y="1608" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">1.87</text>
+<text x="963" y="1608" text-anchor="end" font-weight="400" font-size="20" fill="#11665b">7.49</text>
+<text x="1004" y="1608" text-anchor="start" font-weight="400" font-size="20" fill="#183642">Candidate ranking</text>
+<text x="1410" y="1608" text-anchor="end" font-weight="400" font-size="20" fill="#183642">Apache 2.0</text>
+<text x="32" y="1666" text-anchor="start" font-weight="700" font-size="22" fill="#f7faf6">Weight storage estimates only. Allow extra memory for quantization data, attention state and runtime buffers.</text>
+<text x="32" y="1705" text-anchor="start" font-weight="400" font-size="20" fill="#b9d8d8">Source cards, revisions and calculation notes   /   github.com/majidershadi/awesome-self-hosted-security-ai</text>
+</g>
+</svg>

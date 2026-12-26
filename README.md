@@ -27,6 +27,16 @@ That’s the test behind this collection. It covers the pieces you can run in-ho
 | [Isolation and governance](CATALOG.md#isolation-and-governance) | OPA, OpenBao, gVisor, Presidio, Cosign |
 | [Evaluation and observability](CATALOG.md#evaluation-and-observability) | SOCBench, Ragas, Langfuse, Phoenix, OpenTelemetry |
 
+## Compare local models
+
+Choose a model for the task at hand. A small classifier may be enough to extract names from a report. A team drafting handovers will also care about context length, how accurately a model cites the evidence and how much memory remains for other users.
+
+[![27 local models grouped by evidence review, generation and retrieval](assets/models.svg)](guides/models.md)
+
+[Open the comparison with source links](guides/models.md) · [View the full-size graphic](assets/models.svg) · [Download the model data](assets/model-specs.csv)
+
+The two memory columns estimate raw weight storage at different precisions. Allow additional room for the attention cache, runtime buffers and other services. The [memory guide](guides/hardware.md) works through a four-user example.
+
 ## If you already have a security platform
 
 | What you run | A first experiment |

@@ -33,4 +33,6 @@ python tools/check.py
 
 Commit the source changes with both generated views, [CATALOG.md](CATALOG.md) and [explorer.html](explorer.html). Edit [the template](tools/explorer.template.html) for layout changes. Open the generated page without a network connection, try a search, combine two filters, reset them and expand the memory estimate.
 
+The model comparison draws its names from the catalog. For a new row in [model-specs.csv](assets/model-specs.csv), record the exact revision, license tag, native token limit and Safetensors total from the model publisher. Check the generated [graphic](assets/models.svg) for overlapping labels and include the updated [text version](guides/models.md). Explain any model-specific input limits in the comparison notes.
+
 The checks validate the local files, generated content and example structure. Open each new external link yourself and verify its current status. For a hardware comparison, report the model revision, context, concurrency, runtime and machine alongside results.

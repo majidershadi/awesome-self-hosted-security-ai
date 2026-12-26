@@ -2,9 +2,9 @@
 
 [Guide](README.md) · [Download the table](catalog.csv) · [Compare offline](README.md#offline-explorer)
 
-**125 entries across 12 layers.** Each form describes how you might use the project here. Tools may support other configurations. Verify the terms for your edition and model weights.
+**144 entries across 12 layers.** Each form describes how you might use the project here. Tools may support other configurations. Verify the terms for your edition and model weights.
 
-[Models](#models) (9) · [Inference](#inference) (8) · [Memory and training](#memory-and-training) (10) · [Chat and assistants](#chat-and-assistants) (8) · [Document processing and search](#document-processing-and-search) (13) · [Knowledge and retrieval](#knowledge-and-retrieval) (9) · [Agents and harnesses](#agents-and-harnesses) (14) · [MCP and interoperability](#mcp-and-interoperability) (9) · [Security evidence](#security-evidence) (18) · [Cases and reporting](#cases-and-reporting) (9) · [Isolation and governance](#isolation-and-governance) (7) · [Evaluation and observability](#evaluation-and-observability) (11)
+[Models](#models) (28) · [Inference](#inference) (8) · [Memory and training](#memory-and-training) (10) · [Chat and assistants](#chat-and-assistants) (8) · [Document processing and search](#document-processing-and-search) (13) · [Knowledge and retrieval](#knowledge-and-retrieval) (9) · [Agents and harnesses](#agents-and-harnesses) (14) · [MCP and interoperability](#mcp-and-interoperability) (9) · [Security evidence](#security-evidence) (18) · [Cases and reporting](#cases-and-reporting) (9) · [Isolation and governance](#isolation-and-governance) (7) · [Evaluation and observability](#evaluation-and-observability) (11)
 
 **Weights** means a downloadable model checkpoint. **Process** means a program that can run on one machine. **Service** means a server, deployment or database component. **Library** means a component to embed in an application. **Lab** means a research reference, prototype or integration to study first. **Standard** means a protocol, schema or reference dataset.
 
@@ -13,7 +13,26 @@
 | Project | Form | Where it helps | What to check |
 | --- | --- | --- | --- |
 | [Qwen3.5 9B](https://huggingface.co/Qwen/Qwen3.5-9B) | Weights | Try one model for ticket text and screenshots. | Test OCR on small dashboard labels and check the vision adapter in your runtime. |
-| [Gemma 4 E4B](https://huggingface.co/google/gemma-4-E4B) | Weights | Compare a compact multimodal assistant on a workstation. | Size from the actual files. The effective parameter label is insufficient. |
+| [Gemma 4 E4B IT](https://huggingface.co/google/gemma-4-E4B-it) | Weights | Compare a compact multimodal assistant on a workstation. | Size from the actual files. The effective parameter label is insufficient. |
+| [ProtectAI DeBERTa v2](https://huggingface.co/protectai/deberta-v3-base-prompt-injection-v2) | Weights | Flag possible instruction-like content for review before it reaches an assistant. | Test both missed warnings and false alarms on your own ticket language. |
+| [Granite Guardian 3.2 3B-A800M](https://huggingface.co/ibm-granite/granite-guardian-3.2-3b-a800m) | Weights | Assess whether retrieved passages address the question asked. | Compare the judge with a human relevance label for each query and source. |
+| [Granite Guardian 3.3 8B](https://huggingface.co/ibm-granite/granite-guardian-3.3-8b) | Weights | Check a draft against the evidence provided to the generator. | Check that unsupported claims are flagged even when a citation looks plausible. |
+| [gpt-oss-safeguard-20b](https://huggingface.co/openai/gpt-oss-safeguard-20b) | Weights | Apply a written content policy to draft text inside your own environment. | Version the rubric and inspect edge cases before relying on classifications. |
+| [Granite 4.0 Micro](https://huggingface.co/ibm-granite/granite-4.0-micro) | Weights | Generate a compact handover from a short evidence packet. | Check how consistently the model preserves dates and UTC offsets. |
+| [Phi-4 Mini Instruct](https://huggingface.co/microsoft/Phi-4-mini-instruct) | Weights | Compare a small instruction model on everyday ticket summaries. | Compare omissions when the key fact appears near the end of a ticket. |
+| [Qwen3 4B Instruct 2507](https://huggingface.co/Qwen/Qwen3-4B-Instruct-2507) | Weights | Convert analyst notes into predictable structured fields. | Measure valid output fields and evidence quality separately. |
+| [Gemma 4 E2B IT](https://huggingface.co/google/gemma-4-E2B-it) | Weights | Evaluate an instruction-tuned model on dashboard snapshots. | Try a redacted dashboard image and verify small numbers manually. |
+| [Gemma 4 26B A4B IT](https://huggingface.co/google/gemma-4-26B-A4B-it) | Weights | Combine case text and redacted visual material in a local report draft. | Measure residency for all experts and include the vision encoder. |
+| [Granite 4.0 H Small](https://huggingface.co/ibm-granite/granite-4.0-h-small) | Weights | Compare a larger hybrid model on cases with long histories. | Evaluate time to first token and missed facts across long inputs. |
+| [gpt-oss-120b](https://huggingface.co/openai/gpt-oss-120b) | Weights | Try a high-capacity text model as a reference for difficult reviews. | Measure whether a larger model reduces reviewer time enough to justify the extra hardware. |
+| [all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2) | Weights | Build a lightweight semantic search baseline for brief English tickets. | Verify that truncation leaves the key detail in each chunk. |
+| [BGE Small EN v1.5](https://huggingface.co/BAAI/bge-small-en-v1.5) | Weights | Test quick retrieval over short sections of English runbooks. | Start with short sections and score retrieval on product-specific terms. |
+| [all-mpnet-base-v2](https://huggingface.co/sentence-transformers/all-mpnet-base-v2) | Weights | Find similar incidents by the wording of their summaries. | Group by case family before testing to avoid near-duplicate leakage. |
+| [BGE Base EN v1.5](https://huggingface.co/BAAI/bge-base-en-v1.5) | Weights | Compare retrieval quality across alternative English embedding sizes. | Compare with the small variant on identical queries and chunk boundaries. |
+| [Multilingual E5 Small](https://huggingface.co/intfloat/multilingual-e5-small) | Weights | Search across multilingual tickets when the query and source use different languages. | Apply the required query and passage prefixes during retrieval and indexing. |
+| [Granite Embedding 278M](https://huggingface.co/ibm-granite/granite-embedding-278m-multilingual) | Weights | Index compact sections of multilingual case notes. | Confirm the supported languages cover the tickets in your queue. |
+| [Qwen3 Embedding 4B](https://huggingface.co/Qwen/Qwen3-Embedding-4B) | Weights | Compare larger document embeddings against the smaller Qwen3 checkpoint. | Measure index size and search latency against a smaller embedding model. |
+| [Qwen3 Reranker 4B](https://huggingface.co/Qwen/Qwen3-Reranker-4B) | Weights | Reorder a shortlist of candidate passages before the final answer. | Check latency as you vary the shortlist size and passage length. |
 | [gpt-oss-20b](https://huggingface.co/openai/gpt-oss-20b) | Weights | Compare structured reasoning over a bounded evidence packet. | Use a server that handles Harmony and test final answers separately from internal channels. |
 | [SecureBERT 2.0 NER](https://huggingface.co/cisco-ai/SecureBERT2.0-NER) | Weights | Extract security entities from incident narratives with a dedicated token classifier. | Check the exact text spans and review ambiguous organization and product names. |
 | [Qwen3 Reranker 0.6B](https://huggingface.co/Qwen/Qwen3-Reranker-0.6B) | Weights | Rescore a shortlist of retrieved passages against the original question. | Measure whether ranking improves citations enough to justify the extra latency. |
