@@ -1,0 +1,218 @@
+# Project catalog
+
+[Guide](README.md) · [Download the table](catalog.csv) · [Compare offline](README.md#offline-explorer)
+
+**125 entries across 12 layers.** Each form describes how you might use the project here. Tools may support other configurations. Verify the terms for your edition and model weights.
+
+[Models](#models) (9) · [Inference](#inference) (8) · [Memory and training](#memory-and-training) (10) · [Chat and assistants](#chat-and-assistants) (8) · [Document processing and search](#document-processing-and-search) (13) · [Knowledge and retrieval](#knowledge-and-retrieval) (9) · [Agents and harnesses](#agents-and-harnesses) (14) · [MCP and interoperability](#mcp-and-interoperability) (9) · [Security evidence](#security-evidence) (18) · [Cases and reporting](#cases-and-reporting) (9) · [Isolation and governance](#isolation-and-governance) (7) · [Evaluation and observability](#evaluation-and-observability) (11)
+
+**Weights** means a downloadable model checkpoint. **Process** means a program that can run on one machine. **Service** means a server, deployment or database component. **Library** means a component to embed in an application. **Lab** means a research reference, prototype or integration to study first. **Standard** means a protocol, schema or reference dataset.
+
+## Models
+
+| Project | Form | Where it helps | What to check |
+| --- | --- | --- | --- |
+| [Qwen3.5 9B](https://huggingface.co/Qwen/Qwen3.5-9B) | Weights | Try one model for ticket text and screenshots. | Test OCR on small dashboard labels and check the vision adapter in your runtime. |
+| [Gemma 4 E4B](https://huggingface.co/google/gemma-4-E4B) | Weights | Compare a compact multimodal assistant on a workstation. | Size from the actual files. The effective parameter label is insufficient. |
+| [gpt-oss-20b](https://huggingface.co/openai/gpt-oss-20b) | Weights | Compare structured reasoning over a bounded evidence packet. | Use a server that handles Harmony and test final answers separately from internal channels. |
+| [SecureBERT 2.0 NER](https://huggingface.co/cisco-ai/SecureBERT2.0-NER) | Weights | Extract security entities from incident narratives with a dedicated token classifier. | Check the exact text spans and review ambiguous organization and product names. |
+| [Qwen3 Reranker 0.6B](https://huggingface.co/Qwen/Qwen3-Reranker-0.6B) | Weights | Rescore a shortlist of retrieved passages against the original question. | Measure whether ranking improves citations enough to justify the extra latency. |
+| [Granite 4.0 H Tiny](https://huggingface.co/ibm-granite/granite-4.0-h-tiny) | Weights | Benchmark a hybrid architecture on short handover notes. | Check hybrid layer support before planning cache memory. |
+| [Qwen3.8 27B](https://huggingface.co/Qwen/Qwen3.8-27B) | Weights | Compare a larger multimodal checkpoint on evidence-heavy reports. | Verify architecture support in your chosen engine before moving a team endpoint. |
+| [Qwen3 Embedding 0.6B](https://huggingface.co/Qwen/Qwen3-Embedding-0.6B) | Weights | Try a small retrieval model for local runbooks and multilingual tickets. | Keep the query instruction stable when comparing index revisions. |
+| [BGE-M3](https://huggingface.co/BAAI/bge-m3) | Weights | Compare dense, sparse and multi-vector search on mixed records. | Verify which modes the serving endpoint actually returns. |
+
+[Back to catalog](#project-catalog)
+
+## Inference
+
+| Project | Form | Where it helps | What to check |
+| --- | --- | --- | --- |
+| [Ollama](https://github.com/ollama/ollama) | Service | Get a local model endpoint running for one analyst. | Pin the model digest and check that all selected models are local. |
+| [llama.cpp](https://github.com/ggml-org/llama.cpp) | Process | Run GGUF weights on CPU or split work across CPU and GPU. | Measure generation speed as you change the number of GPU layers. |
+| [vLLM](https://github.com/vllm-project/vllm) | Service | Batch concurrent requests for a shared model endpoint. | Budget for live tokens across all users and test queue delays under load. |
+| [SGLang](https://github.com/sgl-project/sglang) | Service | Serve workloads that repeat long instruction prefixes. | Compare warm and cold requests and isolate confidential prefixes. |
+| [MLX LM](https://github.com/ml-explore/mlx-lm) | Process | Generate and adapt models on Apple silicon. | Leave unified memory for macOS, the index and other processes. |
+| [LocalAI](https://github.com/mudler/LocalAI) | Service | Offer a common API across local inference backends. | Stage backend assets in advance and verify feature parity for tool calls. |
+| [OpenVINO GenAI](https://github.com/openvinotoolkit/openvino.genai) | Process | Evaluate supported Intel CPUs, integrated graphics or NPUs. | Confirm model conversion and device support for the exact pipeline. |
+| [LiteLLM](https://github.com/BerriAI/litellm) | Service | Route teams to approved inference endpoints through one proxy. | Remove external fallbacks and keep prompt bodies out of access logs. |
+
+[Back to catalog](#project-catalog)
+
+## Memory and training
+
+| Project | Form | Where it helps | What to check |
+| --- | --- | --- | --- |
+| [KTransformers](https://github.com/kvcache-ai/ktransformers) | Lab | Place selected mixture-of-experts work on CPU and GPU. | Check processor instructions, model support and memory bandwidth first. |
+| [ik_llama.cpp](https://github.com/ikawrakow/ik_llama.cpp) | Lab | Compare alternative CPU kernels and quantizations with llama.cpp. | Keep a baseline with identical weights, thread count and prompt. |
+| [Accelerate](https://github.com/huggingface/accelerate) | Library | Dispatch oversized models across GPU, CPU and disk in Python. | Disk access can dominate latency even when loading succeeds. |
+| [LMCache](https://github.com/LMCache/LMCache) | Service | Reuse attention state from CPU memory or storage. | Scope the cache by data owner and test expiry and deletion. |
+| [DeepSpeed](https://github.com/deepspeedai/DeepSpeed) | Library | Offload optimizer state for training with ZeRO. | Budget host memory, transfer overhead and checkpoint space. |
+| [Unsloth](https://github.com/unslothai/unsloth) | Library | Try LoRA or QLoRA on sanitized analyst writing examples. | Verify hardware support and compare the exported model with the training runtime. |
+| [PEFT](https://github.com/huggingface/peft) | Library | Train and load small adapters against a frozen base. | Record the base revision, tokenizer and adapter as a unit. |
+| [TRL](https://github.com/huggingface/trl) | Library | Train on example outputs or pairs of reviewer preferences. | Split by incident family to avoid near-duplicate test cases. |
+| [Axolotl](https://github.com/axolotl-ai-cloud/axolotl) | Process | Keep training recipes in versioned configuration files. | Review the rendered chat template before a long run. |
+| [LlamaFactory](https://github.com/hiyouga/LlamaFactory) | Process | Compare fine-tuning approaches through a UI or CLI. | Check which tokens contribute to the loss on a sample batch. |
+
+[Back to catalog](#project-catalog)
+
+## Chat and assistants
+
+| Project | Form | Where it helps | What to check |
+| --- | --- | --- | --- |
+| [Open WebUI](https://github.com/open-webui/open-webui) | Service | Put an analyst interface in front of a local endpoint. | Review upload storage, web search, integrations and branding terms. |
+| [LibreChat](https://github.com/LibreChat-AI/LibreChat) | Service | Give a team a choice of approved model endpoints. | Check which providers, tools and file stores each role can reach. |
+| [AnythingLLM](https://github.com/Mintplex-Labs/anything-llm) | Service | Pilot document chat in a workspace. | Choose local embeddings and test workspace boundaries with two accounts. |
+| [OpenClaw](https://github.com/openclaw/openclaw) | Service | Route a personal assistant through messaging channels. | Treat every channel and extension as a separate data destination. |
+| [OpenBot (Robert Watkin)](https://github.com/robert-watkin/openbot) | Lab | Study a minimal configuration for a local chat turn. | Prototype scope. Check current capabilities before expecting a team console. |
+| [nanobot](https://github.com/HKUDS/nanobot) | Process | Inspect a small agent loop with configurable providers. | Start with a disposable workspace and no messaging integrations. |
+| [Hermes Agent](https://github.com/NousResearch/hermes-agent) | Process | Try a personal assistant that remembers work across sessions. | Give each analyst separate state and test the memory deletion path. |
+| [Dify](https://github.com/langgenius/dify) | Service | Prototype a visual workflow from intake to report draft. | Review each plugin and model provider for outgoing connections. |
+
+[Back to catalog](#project-catalog)
+
+## Document processing and search
+
+| Project | Form | Where it helps | What to check |
+| --- | --- | --- | --- |
+| [Docling](https://github.com/docling-project/docling) | Library | Preserve sections and tables in PDF runbooks. | Store page numbers and inspect tables that span pages. |
+| [Apache Tika](https://github.com/apache/tika) | Process | Extract text and file metadata across mixed document formats. | Isolate parsing and cap file size, time and nested content. |
+| [OCRmyPDF](https://github.com/ocrmypdf/OCRmyPDF) | Process | Give scanned playbooks a searchable text layer. | Retain the original and verify digits in IDs and timestamps. |
+| [MarkItDown](https://github.com/microsoft/markitdown) | Library | Convert office documents into reviewable Markdown. | Check that headings, redactions and table relationships survive. |
+| [Sentence Transformers](https://github.com/huggingface/sentence-transformers) | Library | Run a local embedding model or cross-encoder reranker. | Measure recall on product names, abbreviations and multilingual notes. |
+| [FlagEmbedding](https://github.com/FlagOpen/FlagEmbedding) | Library | Compare BGE embeddings and rerankers on the same passages. | Follow the selected model’s query format and pin the revision. |
+| [Text Embeddings Inference](https://github.com/huggingface/text-embeddings-inference) | Service | Share one embedding endpoint across ingest and query workers. | Version the index when you change the model or normalization. |
+| [FAISS](https://github.com/facebookresearch/faiss) | Library | Build a compact similarity baseline in a local process. | Provide your own document permissions, persistence and metadata lookup. |
+| [pgvector](https://github.com/pgvector/pgvector) | Service | Keep vectors beside case metadata in PostgreSQL. | Test recall after filters and enforce access on the underlying rows. |
+| [Qdrant](https://github.com/qdrant/qdrant) | Service | Filter vector search by document ownership and revision. | Derive access filters on the server and index the fields you filter. |
+| [Milvus](https://github.com/milvus-io/milvus) | Service | Compare vector indexes as the corpus outgrows one machine. | Include maintenance, backups and recovery time in the comparison. |
+| [LanceDB](https://github.com/lancedb/lancedb) | Library | Prototype an embedded vector store on local disk. | Protect the database directory and any copies or snapshots. |
+| [OpenSearch](https://github.com/opensearch-project/OpenSearch) | Service | Combine keyword and vector ranking over indexed records. | Use exact fields for case IDs and test permissions at query time. |
+
+[Back to catalog](#project-catalog)
+
+## Knowledge and retrieval
+
+| Project | Form | Where it helps | What to check |
+| --- | --- | --- | --- |
+| [Haystack](https://github.com/deepset-ai/haystack) | Library | Compose retrieval, reranking and generation as separate stages. | Record what each stage discarded when a relevant source goes missing. |
+| [LlamaIndex](https://github.com/run-llama/llama_index) | Library | Connect local documents to retrievers and query engines. | Explicitly configure the LLM and embedding providers. |
+| [RAGFlow](https://github.com/infiniflow/ragflow) | Service | Explore a document ingestion and citation interface. | Check storage dependencies and validate page references against originals. |
+| [GraphRAG](https://github.com/microsoft/graphrag) | Lab | Summarize related themes across a large collection of case notes. | Measure extraction cost and rebuild affected summaries after changes. |
+| [LightRAG](https://github.com/HKUDS/LightRAG) | Library | Compare entity and relationship retrieval with plain text search. | Test ambiguous hostnames against a manually labeled set. |
+| [Graphiti](https://github.com/getzep/graphiti) | Library | Represent time-varying facts such as service ownership. | Preserve validity dates and separate observations from inferred links. |
+| [KAG](https://github.com/OpenSPG/KAG) | Lab | Combine a domain schema, graph reasoning and text evidence. | Define entity identifiers and require a source for each relationship. |
+| [Neo4j](https://github.com/neo4j/neo4j) | Service | Store explicit links between services, owners and cases. | Keep queries bounded by role, time and relationship type. |
+| [CAG reference](https://github.com/hhhuang/CAG) | Lab | Preload a small, stable handbook and reuse its cached context. | Rebuild on revision or permission changes and measure cold starts. |
+
+[Back to catalog](#project-catalog)
+
+## Agents and harnesses
+
+| Project | Form | Where it helps | What to check |
+| --- | --- | --- | --- |
+| [NullShift](https://github.com/hegazi-sec/nullshift) | Lab | Inspect a SOC triage assistant that can use Ollama and local playbooks. | Replay synthetic alerts first and restrict integrations to read-only data. |
+| [Vigil](https://github.com/Vigil-SOC/vigil) | Lab | Study an MCP-based SOC workflow with a review trail across runs. | Disable response actions for the pilot and verify who can read previous verdicts. |
+| [DFIR Copilot](https://github.com/dfirvault/DFIRCopilot) | Lab | Assess a Splunk app that sends selected search results to a local Ollama model. | Review search visibility and inspect the exact fields sent to the model. |
+| [SOC Triage Bot](https://github.com/jzollinger196/soc-triage-bot) | Lab | Compare preliminary Markdown and JSON reports generated from Wazuh alerts. | Check the local model configuration and compare the reported risk with analyst labels. |
+| [LangGraph](https://github.com/langchain-ai/langgraph) | Library | Pause an investigation for a reviewer and resume from a checkpoint. | Bind the checkpoint to a case, user and policy version. |
+| [Deep Agents](https://github.com/langchain-ai/deepagents) | Library | Evaluate a harness with a plan, file workspace and delegated tasks. | Give subtasks the same case limits and a separate scratch directory. |
+| [Pydantic AI](https://github.com/pydantic/pydantic-ai) | Library | Validate a structured report draft against Python types. | Check every cited record independently of schema validation. |
+| [Microsoft Agent Framework](https://github.com/microsoft/agent-framework) | Library | Coordinate typed steps in Python or .NET services. | Check endpoint compatibility and how state is persisted. |
+| [Google ADK](https://github.com/google/adk-python) | Library | Prototype agents with tools, sessions and evaluations. | Choose local adapters and audit session storage and telemetry. |
+| [CrewAI](https://github.com/crewAIInc/crewAI) | Library | Separate evidence collection from editorial review in a workflow. | Compare the extra model calls with a single pass and human review. |
+| [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) | Library | Evaluate handoffs and tracing with an alternate model provider. | Configure model and trace destinations separately for local use. |
+| [DeerFlow](https://github.com/bytedance/deer-flow) | Lab | Study a longer running harness with delegated work and memory. | Use a closed document set and restrict execution and web access. |
+| [DSPy](https://github.com/stanfordnlp/dspy) | Library | Tune a multistep summarization pipeline against labeled results. | Keep final evaluation cases separate from optimization examples. |
+| [Outlines](https://github.com/dottxt-ai/outlines) | Library | Constrain a local model’s output to a small structured vocabulary. | Include an unknown state so a missing fact need not become a guess. |
+
+[Back to catalog](#project-catalog)
+
+## MCP and interoperability
+
+| Project | Form | Where it helps | What to check |
+| --- | --- | --- | --- |
+| [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) | Library | Define a narrow interface for returning approved case evidence. | Authenticate the caller and authorize each object on the server. |
+| [FastMCP](https://github.com/PrefectHQ/fastmcp) | Library | Wrap an existing read-only service as typed MCP tools. | Review tool descriptions and expose only a short allowlist. |
+| [MCP Inspector](https://github.com/modelcontextprotocol/inspector) | Process | Check tool discovery, argument validation and response shapes. | Keep the inspector private and use test credentials. |
+| [ContextForge](https://github.com/IBM/mcp-context-forge) | Service | Manage a registry and gateway for multiple tool servers. | Treat registration and changes to tool definitions as reviewed operations. |
+| [Grafana MCP](https://github.com/grafana/mcp-grafana) | Service | Read selected dashboards and metric context during an incident. | Use read-only mode and a restricted Grafana identity together. |
+| [OpenSearch MCP](https://github.com/opensearch-project/opensearch-mcp-server-py) | Service | Connect an assistant to a limited search view. | Restrict indexes and fields in the data store and cap result sizes. |
+| [Splunk MCP Server 2](https://github.com/splunk/splunk-mcp-server2) | Lab | Evaluate an unofficial connector against a lab Splunk instance. | Constrain the search role and review results for sensitive fields. |
+| [GitHub MCP Server](https://github.com/github/github-mcp-server) | Service | Read internal issues or change history alongside a case. | Use read-only toolsets and check where the GitHub service runs. |
+| [A2A](https://github.com/a2aproject/A2A) | Standard | Exchange tasks and artifacts between independent agents. | Verify peer identity and explicitly approve what crosses a team boundary. |
+
+[Back to catalog](#project-catalog)
+
+## Security evidence
+
+| Project | Form | Where it helps | What to check |
+| --- | --- | --- | --- |
+| [Fluent Bit](https://github.com/fluent/fluent-bit) | Service | Collect small streams of structured events close to the source. | Set backpressure limits and watch how much remains on disk. |
+| [Vector](https://github.com/vectordotdev/vector) | Service | Transform records and remove sensitive fields before indexing. | Keep lineage to the restricted original and check failed transforms. |
+| [OCSF](https://github.com/ocsf/ocsf-schema) | Standard | Normalize event categories from different security products. | Keep the source schema version and unmapped fields for review. |
+| [ECS](https://github.com/elastic/ecs) | Standard | Align event and host fields across Elastic-oriented inputs. | Preserve source identifiers and distinguish ingest time from event time. |
+| [Wazuh](https://github.com/wazuh/wazuh) | Service | Use endpoint alerts and inventory as inputs for a case summary. | Export a bounded view with stable alert IDs. |
+| [Drain3](https://github.com/logpai/Drain3) | Library | Group repetitive messages into templates before summarizing a noisy interval. | Trace every group to the raw events and preserve rare values in a restricted view. |
+| [Timesketch](https://github.com/google/timesketch) | Service | Let analysts collaborate on a forensic timeline before drafting a handover. | Verify time zones and keep tags and comments distinct from original records. |
+| [Security Onion](https://github.com/Security-Onion-Solutions/securityonion) | Service | Evaluate an integrated monitoring and case environment. | Plan storage and review edition terms before adding more services. |
+| [Zeek](https://github.com/zeek/zeek) | Service | Add network session context to a timeline. | Use time bounds and keep raw traffic outside the prompt. |
+| [Suricata](https://github.com/OISF/suricata) | Service | Link a network alert to its EVE event and flow. | Retain the signature revision and distinguish alerts from confirmed incidents. |
+| [Sigma](https://github.com/SigmaHQ/sigma) | Standard | Give a reviewer the rule context behind an alert. | Record local modifications and which log source the rule expects. |
+| [pySigma](https://github.com/SigmaHQ/pySigma) | Library | Parse Sigma metadata into a consistent rule catalog. | Compare translated field mappings against known sample events. |
+| [Hayabusa](https://github.com/Yamato-Security/hayabusa) | Process | Create an offline timeline from authorized Windows event logs. | Keep channel and record IDs so the analyst can reopen the event. |
+| [Chainsaw](https://github.com/WithSecureOpenSource/chainsaw) | Process | Review exported Windows artifacts alongside an incident narrative. | Track original file hashes and timezone handling. |
+| [MISP](https://github.com/MISP/MISP) | Service | Bring vetted intelligence, sightings and context into a case. | Respect sharing groups, distribution limits and observation dates. |
+| [OpenCTI](https://github.com/OpenCTI-Platform/opencti) | Service | Follow relationships between reports, observables and sources. | Keep source confidence and marking restrictions with each fact. |
+| [ATT&CK STIX data](https://github.com/mitre-attack/attack-stix-data) | Standard | Use a pinned vocabulary for analyst-reviewed classifications. | A label describes a behavior and cannot prove that it occurred. |
+| [Syft](https://github.com/anchore/syft) | Process | Inventory packages in the assistant’s own deployment via an SBOM. | Keep the image digest with the inventory and refresh it on rebuild. |
+
+[Back to catalog](#project-catalog)
+
+## Cases and reporting
+
+| Project | Form | Where it helps | What to check |
+| --- | --- | --- | --- |
+| [Tracecat](https://github.com/TracecatHQ/tracecat) | Service | Route drafts and review tasks through a security workflow. | Check retries and ensure the same case cannot create duplicate tickets. |
+| [Shuffle](https://github.com/Shuffle/Shuffle) | Service | Coordinate approved handoffs between existing security tools. | Give each connector only the access its own step requires. |
+| [DFIR-IRIS](https://github.com/dfir-iris/iris-web) | Service | Maintain incident timelines, evidence, assets and analyst notes. | Keep generated drafts separate from original observations. |
+| [OWASP Faction](https://github.com/factionsecurity/OWASP-Faction-2) | Service | Manage assessment findings, peer review, reports and retests. | Check edition features and review evidence before a report leaves the team. |
+| [DefectDojo](https://github.com/DefectDojo/django-DefectDojo) | Service | Consolidate findings and follow remediation over time. | Test duplicate matching against recurring issues with different owners. |
+| [Dradis CE](https://github.com/dradis/dradis-ce) | Service | Collect team evidence and notes for an assessment. | Check whether your required export format is available in Community Edition. |
+| [SysReptor](https://github.com/Syslifters/sysreptor) | Service | Produce styled PDF reports from structured fields and Markdown. | Inspect page breaks and sensitive attachments in the final PDF. |
+| [Ghostwriter](https://github.com/GhostManager/Ghostwriter) | Service | Link project information, reusable findings and report templates. | Make a named reviewer responsible for the exported version. |
+| [Faraday](https://github.com/infobyte/faraday) | Service | Organize imported findings by workspace and asset. | Verify edition-specific integrations and asset matching before bulk imports. |
+
+[Back to catalog](#project-catalog)
+
+## Isolation and governance
+
+| Project | Form | Where it helps | What to check |
+| --- | --- | --- | --- |
+| [Open Policy Agent](https://github.com/open-policy-agent/opa) | Service | Evaluate access decisions separately from the model. | Test deny cases and fail closed if policy cannot be evaluated. |
+| [OpenBao](https://github.com/openbao/openbao) | Service | Manage narrowly scoped service secrets outside prompts. | Verify lease revocation and redact errors and traces. |
+| [gVisor](https://github.com/gvisor/gvisor) | Process | Add isolation around document workers and temporary jobs. | Validate syscall compatibility and enforce network restrictions separately. |
+| [Presidio](https://github.com/data-privacy-stack/presidio) | Library | Redact obvious personal data before building an evaluation corpus. | Add local identifiers and sample the result for missed entities. |
+| [NeMo Guardrails](https://github.com/NVIDIA-NeMo/Guardrails) | Library | Constrain conversation flows and inspect model interactions. | Keep permissions in the underlying services even when checks pass. |
+| [Cosign](https://github.com/sigstore/cosign) | Process | Check signed artifacts against an expected publisher identity. | Define trusted issuers and plan for offline verification. |
+| [Safetensors](https://github.com/safetensors/safetensors) | Library | Load tensor data in a format that avoids executable pickle payloads. | Review tokenizer files and custom model code separately. |
+
+[Back to catalog](#project-catalog)
+
+## Evaluation and observability
+
+| Project | Form | Where it helps | What to check |
+| --- | --- | --- | --- |
+| [SOCBench](https://github.com/DeepTempo/socbench) | Lab | Compare SOC workflows on task results, reliability, latency and cost. | Check the tasks and scoring assumptions against your own queue. |
+| [Loghub](https://github.com/logpai/loghub) | Lab | Replay published log datasets for parser and summarization comparisons. | Check individual dataset terms and avoid treating log labels as incident verdicts. |
+| [lm-evaluation-harness](https://github.com/EleutherAI/lm-evaluation-harness) | Lab | Establish a repeatable model baseline before adding tools. | Repeat the evaluation on private, sanitized domain examples. |
+| [Promptfoo](https://github.com/promptfoo/promptfoo) | Process | Run regression cases across local prompts and providers. | Explicitly configure local evaluators and protect result files. |
+| [Ragas](https://github.com/vibrantlabsai/ragas) | Library | Score whether retrieved passages and answers support one another. | Calibrate the judge against human labels and measure citation accuracy directly. |
+| [DeepEval](https://github.com/confident-ai/deepeval) | Library | Add answer-quality checks to an application test suite. | Pin the evaluator model and save its rubric with each run. |
+| [Langfuse](https://github.com/langfuse/langfuse) | Service | Trace a case across retrieval, model calls and review feedback. | Mask content before collection and restrict access to traces. |
+| [Phoenix](https://github.com/Arize-ai/phoenix) | Service | Explore failed retrieval and tool calls in a local trace viewer. | Check whether spans contain prompts, tokens or case fragments. |
+| [OpenTelemetry Collector](https://github.com/open-telemetry/opentelemetry-collector) | Service | Route service traces and metrics to approved internal destinations. | Review every exporter and drop sensitive attributes at the source. |
+| [Prometheus](https://github.com/prometheus/prometheus) | Service | Track queue length, time to first token and failure rates. | Avoid case IDs and account names in labels. |
+| [Grafana](https://github.com/grafana/grafana) | Service | Show tail latency and reviewer outcomes on a team dashboard. | Check dashboard and data-source permissions separately. |
+
+[Back to catalog](#project-catalog)

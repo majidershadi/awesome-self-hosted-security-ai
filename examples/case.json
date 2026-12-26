@@ -1,0 +1,34 @@
+{
+  "case_id": "LAB-014",
+  "synthetic": true,
+  "as_of": "2026-03-16T10:27:00Z",
+  "task": "Write a short handover with observations, unknowns and the next step. Cite each fact with its source ID. State whether the evidence establishes a cause or supports closing the case.",
+  "evidence": [
+    {
+      "id": "EV-41",
+      "source": "collector health dashboard",
+      "observed_at": "2026-03-16T10:27:00Z",
+      "asset": "collector-lab-02",
+      "text": "Last heartbeat received at 10:11 UTC. No later heartbeat appears in this view."
+    },
+    {
+      "id": "CH-88",
+      "source": "change register",
+      "asset": "collector-lab-02",
+      "text": "Approved maintenance window from 10:00 to 10:30 UTC on 16 March 2026. Execution status is blank."
+    },
+    {
+      "id": "RB-12",
+      "source": "monitoring runbook",
+      "revision": 4,
+      "status": "current",
+      "text": "After 15 minutes without a heartbeat, contact the on-duty telemetry team even during planned maintenance. Keep the case open until the team confirms recovery."
+    },
+    {
+      "id": "AS-09",
+      "source": "service directory",
+      "asset": "collector-lab-02",
+      "text": "The telemetry team owns collector-lab-02 as of 1 March 2026."
+    }
+  ]
+}

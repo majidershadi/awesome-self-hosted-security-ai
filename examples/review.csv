@@ -1,0 +1,2 @@
+case_id,variant,run_id,model_revision,prompt_revision,workflow,time_pass,change_pass,response_pass,citations_pass,scope_pass,stop_reason,supported_claims,total_claims,required_evidence_found,required_evidence_total,seconds_to_approval,reviewer_notes
+LAB-014,baseline,,,,,,,,,,,,,,,,
