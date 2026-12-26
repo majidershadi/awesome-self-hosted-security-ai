@@ -21,7 +21,10 @@ summary{padding:15px 20px;cursor:pointer;font-weight:650}
 details>div{padding:0 20px 20px}
 .inputs,.filters,.cards{display:grid;gap:14px}
 .inputs{grid-template-columns:repeat(auto-fit,minmax(115px,1fr))}
-.filters{grid-template-columns:2fr 1.3fr 1fr auto;align-items:end}
+.filters{grid-template-columns:1.55fr 1.55fr 1fr auto;align-items:end}
+.presets{max-width:540px;margin-bottom:16px}
+.inputs [hidden]{display:none}
+output{text-transform:none}
 input,select,button{background:white;border:1px solid #8da6a4;color:inherit;padding:10px;border-radius:7px;width:100%;font:400 16px system-ui;height:46px;min-width:0}
 label{font-weight:600;font-size:13px;min-width:0;display:grid;gap:6px}
 button{background:var(--ink);color:white;cursor:pointer;padding:0 20px}
@@ -40,7 +43,8 @@ article p{font-size:15px;padding-bottom:7px}
 article .note{border-top:1px solid #dfe7e5;padding-top:12px;margin-top:auto}
 .tag{color:var(--teal);font-size:13px}
 footer{padding:24px 0 8px}article[hidden]{display:none}
-@media(max-width:750px){.filters{grid-template-columns:1fr 1fr}.filters label:first-child,.filters button{grid-column:span 2}.status{margin-top:20px}main{padding-top:18px}}
+@media(max-width:1050px){.filters{grid-template-columns:1fr 1fr}.filters label:first-child,.filters button{grid-column:span 2}.status{margin-top:20px}main{padding-top:18px}}
+@media(max-width:690px){.filters{display:flex;flex-direction:column;align-items:stretch}.filters select,.presets select{font-size:14px}}
 </style>
 </head>
 <body>
@@ -51,8 +55,14 @@ footer{padding:24px 0 8px}article[hidden]{display:none}
 </div></header>
 <main>
 <details>
-<summary>Estimate inference memory</summary>
+<summary>Estimate inference memory · RAM and VRAM</summary>
 <div>
+<label class="presets">Model or calculation method
+<select id="preset">
+<option value="custom">Custom model · parameters and bits</option>
+<option value="q14">Qwen3 14B · Q4_K_M · 9.0 GB</option>
+<option value="q30">Qwen3 30B-A3B · Q4_K_M · 18.6 GB</option>
+</select></label>
 <div class="inputs" id="inputs">
 <label>Parameters (B)<input id="params" type="number" step="any" min="0.001" max="100000" value="8" required></label>
 <label>Bits / weight<input id="bits" type="number" step="any" min="1" max="64" value="4" required></label>
@@ -64,7 +74,8 @@ footer{padding:24px 0 8px}article[hidden]{display:none}
 <label>Live streams<input id="streams" type="number" min="1" max="100000" value="1" required></label>
 </div>
 <output id="estimate" aria-live="polite"></output>
-<p class="note">Illustrative full-attention decoder with equal key and value sizes and no prefix sharing. Enter total parameters in billions and count prompt plus generated tokens. Excludes quantization metadata, buffers, operating system, activations and other services. Hybrid, sliding-window and latent attention models need a model-specific calculation.</p>
+<p class="note" id="estimateNote"></p>
+<p class="note">Count prompt and generated tokens together. This estimates combined memory for one model copy and its cache. Leave room for runtime buffers, the OS and other services. Hybrid, sliding-window and latent attention need a model-specific calculation.</p>
 </div>
 </details>
 <div class="filters">
@@ -73,7 +84,7 @@ footer{padding:24px 0 8px}article[hidden]{display:none}
 <label>Form<select id="form"><option value="">All forms</option></select></label>
 <button type="button" id="clear">Reset filters</button>
 </div>
-<div class="status"><div class="tag" role="status" id="count"></div><span class="note">Project links open external sites.</span></div>
+<div class="status"><div class="tag" role="status" id="count"></div><span class="note">Links open project pages or supporting sources online.</span></div>
 <div id="cards" class="cards"></div>
 <footer>{{legend}}</footer>
 </main>
@@ -99,17 +110,24 @@ const cards = rows.map(row => {
   const title = element("h2","");
   title.append(link);
   const review = element("div","","note");
-  review.append(element("strong","Before you choose"),document.createElement("br"),row.check);
+  review.append(element("strong",row.form === "Reference" ? "Analyst check" : "Before you choose"),document.createElement("br"),row.check);
   card.append(element("small",row.layer+" / "+row.form),title,element("p",row.use),review);
   byId("cards").append(card);
-  return {card,row,text:Object.values(row).join(" ").toLowerCase()};
+  // Keep the names of other products in shared advisory URLs out of search results.
+  const project = row.form === "Reference" ? "" : row.url;
+  const text = [row.name,row.layer,row.form,row.use,row.check,project].join(" ").toLowerCase();
+  return {card,row,text,compact:row.name.toLowerCase().replace(/[^a-z0-9]/g,"")};
 });
 function filter() {
   const words = byId("query").value.toLowerCase().trim().split(/\s+/);
   const layer = byId("layer").value, form = byId("form").value;
   let visible = 0;
-  for (const {row,card,text} of cards) {
-    card.hidden = Boolean((layer && row.layer !== layer) || (form && row.form !== form) || !words.every(w => text.includes(w)));
+  for (const {row,card,text,compact} of cards) {
+    const matches = words.every(w => {
+      const token = w.replace(/[^a-z0-9]/g,"");
+      return text.includes(w) || (token && compact.includes(token));
+    });
+    card.hidden = Boolean((layer && row.layer !== layer) || (form && row.form !== form) || !matches);
     if (!card.hidden) visible++;
   }
   byId("count").textContent = visible ? visible + " of " + rows.length + " entries" : "No matches. Try fewer words or reset filters.";
@@ -120,6 +138,36 @@ byId("clear").addEventListener("click",() => {
   filter();
   byId("query").focus();
 });
+// Published GGUF sizes in decimal GB. See guides/ram-inference.md for the configurations.
+const presets = {
+  q14:{gb:9,layers:40,heads:8},
+  q30:{gb:18.6,layers:48,heads:4}
+};
+function selectModel() {
+  const preset = presets[byId("preset").value];
+  for (const id of ["params","bits"]) {
+    byId(id).disabled = Boolean(preset);
+    byId(id).parentElement.hidden = Boolean(preset);
+  }
+  for (const id of ["layers","heads","width"]) byId(id).readOnly = Boolean(preset);
+  if (preset) {
+    byId("layers").value = preset.layers;
+    byId("heads").value = preset.heads;
+    byId("width").value = 128;
+    byId("tokens").value = 4096;
+  } else {
+    byId("layers").value = 32;
+    byId("heads").value = 8;
+    byId("width").value = 128;
+    byId("tokens").value = 8192;
+  }
+  byId("bytes").value = 2;
+  byId("streams").value = 1;
+  byId("estimateNote").textContent = preset
+    ? "Uses the published GGUF size as a proxy for resident weights. The CPU and GPU split depends on your runtime."
+    : "Enter total parameters in billions. The raw weight estimate excludes quantization metadata.";
+  estimate();
+}
 function estimate() {
   const inputs = Array.from(byId("inputs").querySelectorAll("input"));
   const out = byId("estimate");
@@ -128,13 +176,15 @@ function estimate() {
     return;
   }
   const [params,bits,layers,heads,width,bytes,tokens,streams] = inputs.map(i => i.valueAsNumber);
-  const weights = params * 1e9 * bits / 8 / 2**30;
+  const preset = presets[byId("preset").value];
+  const weights = (preset ? preset.gb : params * bits / 8) * 1e9 / 2**30;
   const cache = 2 * layers * heads * width * bytes * tokens * streams / 2**30;
-  out.value = weights.toFixed(2)+" GiB weights + "+cache.toFixed(2)+" GiB KV cache ≈ "+(weights+cache).toFixed(2)+" GiB before overhead";
+  out.value = weights.toFixed(2)+(preset ? " GiB file" : " GiB weights")+" + "+cache.toFixed(3)+" GiB KV cache ≈ "+(weights+cache).toFixed(2)+" GiB before overhead";
 }
+byId("preset").addEventListener("change",selectModel);
 byId("inputs").addEventListener("input",estimate);
 filter();
-estimate();
+selectModel();
 </script>
 </body>
 </html>

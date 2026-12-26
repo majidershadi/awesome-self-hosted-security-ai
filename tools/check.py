@@ -8,7 +8,7 @@ from xml.etree import ElementTree
 import sys
 
 sys.dont_write_bytecode = True
-from build import ROOT, slug
+from build import REFERENCE_LAYER, ROOT, load_rows, slug
 
 
 def require(condition, message):
@@ -36,6 +36,21 @@ def check_docs():
     print(f"Checked {count} local references. {len(external)} external URLs require upstream review.")
 
 
+def check_references():
+    guide = (ROOT / "guides/frameworks.md").read_text(encoding="utf-8")
+    rows = [r for r in load_rows() if r["layer"] == REFERENCE_LAYER]
+    require(rows, "Missing framework references")
+    for row in rows:
+        require(row["name"] in guide, f"Missing framework in guide: {row['name']}")
+        link = urlsplit(row["url"])
+        if link.path.endswith("/guides/frameworks.md"):
+            headings = re.findall(r"^#+ (.+)$", guide, re.MULTILINE)
+            require(link.fragment in map(slug, headings), f"Missing note for {row['name']}")
+        else:
+            require(row["url"] in guide, f"Missing reference source: {row['name']}")
+    print(f"Checked {len(rows)} framework references against the guide.")
+
+
 def check_example():
     case = json.loads((ROOT / "examples/case.json").read_text(encoding="utf-8"))
     ids = {e["id"] for e in case["evidence"]}
@@ -53,4 +68,5 @@ def check_example():
 
 if __name__ == "__main__":
     check_docs()
+    check_references()
     check_example()

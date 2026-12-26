@@ -24,6 +24,10 @@ The [offline estimator](../README.md#offline-explorer) lets you change these inp
 
 ## When weights spill into RAM
 
+**Want to run a model on the CPU?** Follow the [RAM inference walkthrough](ram-inference.md) for llama.cpp and Ollama commands, two GGUF examples and a check for actual model placement.
+
+For supported models with more weights than fit comfortably in memory, [Colibri on Windows](ram-inference.md#colibri-on-windows) compares CPU and Vulkan with the same model. The walkthrough also covers MoE-Infinity, KTransformers, PowerInfer and Unsloth.
+
 System RAM can help a larger model fit. A discrete GPU still has its own memory and transfer limits. The useful question is which bytes need to move for each generated token.
 
 | Approach | What changes | A useful comparison |

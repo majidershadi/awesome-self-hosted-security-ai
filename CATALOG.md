@@ -2,11 +2,11 @@
 
 [Guide](README.md) · [Download the table](catalog.csv) · [Compare offline](README.md#offline-explorer)
 
-**144 entries across 12 layers.** Each form describes how you might use the project here. Tools may support other configurations. Verify the terms for your edition and model weights.
+**171 entries across 14 layers.** Each form describes how you might use the project here. Tools may support other configurations. Verify the terms for your edition and model weights.
 
-[Models](#models) (28) · [Inference](#inference) (8) · [Memory and training](#memory-and-training) (10) · [Chat and assistants](#chat-and-assistants) (8) · [Document processing and search](#document-processing-and-search) (13) · [Knowledge and retrieval](#knowledge-and-retrieval) (9) · [Agents and harnesses](#agents-and-harnesses) (14) · [MCP and interoperability](#mcp-and-interoperability) (9) · [Security evidence](#security-evidence) (18) · [Cases and reporting](#cases-and-reporting) (9) · [Isolation and governance](#isolation-and-governance) (7) · [Evaluation and observability](#evaluation-and-observability) (11)
+[Models](#models) (28) · [Inference](#inference) (8) · [Memory and training](#memory-and-training) (13) · [Chat and assistants](#chat-and-assistants) (10) · [Document processing and search](#document-processing-and-search) (13) · [Knowledge and retrieval](#knowledge-and-retrieval) (9) · [Agents and harnesses](#agents-and-harnesses) (14) · [Computer use and coding agents](#computer-use-and-coding-agents) (3) · [MCP and interoperability](#mcp-and-interoperability) (9) · [Agentic security testing frameworks](#agentic-security-testing-frameworks) (18) · [Security evidence](#security-evidence) (18) · [Cases and reporting](#cases-and-reporting) (9) · [Isolation and governance](#isolation-and-governance) (8) · [Evaluation and observability](#evaluation-and-observability) (11)
 
-**Weights** means a downloadable model checkpoint. **Process** means a program that can run on one machine. **Service** means a server, deployment or database component. **Library** means a component to embed in an application. **Lab** means a research reference, prototype or integration to study first. **Standard** means a protocol, schema or reference dataset.
+**Weights** means a downloadable model checkpoint. **Process** means a program that can run on one machine. **Service** means a server, deployment or database component. **Library** means a component to embed in an application. **Lab** means a research reference, prototype or integration to study first. **Standard** means a protocol, schema or reference dataset. **Reference** means a framework documented for defensive review.
 
 ## Models
 
@@ -62,12 +62,15 @@
 
 | Project | Form | Where it helps | What to check |
 | --- | --- | --- | --- |
+| [Colibri (JustVugg)](https://github.com/JustVugg/colibri) | Process | Run a supported mixture-of-experts model across VRAM, system RAM and SSD storage. | Check the exact model ID and compare a CPU run with Vulkan before relying on the speed estimate. |
+| [MoE-Infinity](https://github.com/EfficientMoE/MoE-Infinity) | Library | Cache active experts on GPU and fetch others from host RAM or SSD. | Confirm GPU support and measure how often longer prompts trigger storage reads. |
+| [PowerInfer](https://github.com/Tiiny-AI/PowerInfer) | Lab | Study how activation patterns can distribute computation across CPU and GPU. | Check model and preprocessing requirements before comparing it with a general GGUF runtime. |
 | [KTransformers](https://github.com/kvcache-ai/ktransformers) | Lab | Place selected mixture-of-experts work on CPU and GPU. | Check processor instructions, model support and memory bandwidth first. |
 | [ik_llama.cpp](https://github.com/ikawrakow/ik_llama.cpp) | Lab | Compare alternative CPU kernels and quantizations with llama.cpp. | Keep a baseline with identical weights, thread count and prompt. |
 | [Accelerate](https://github.com/huggingface/accelerate) | Library | Dispatch oversized models across GPU, CPU and disk in Python. | Disk access can dominate latency even when loading succeeds. |
 | [LMCache](https://github.com/LMCache/LMCache) | Service | Reuse attention state from CPU memory or storage. | Scope the cache by data owner and test expiry and deletion. |
 | [DeepSpeed](https://github.com/deepspeedai/DeepSpeed) | Library | Offload optimizer state for training with ZeRO. | Budget host memory, transfer overhead and checkpoint space. |
-| [Unsloth](https://github.com/unslothai/unsloth) | Library | Try LoRA or QLoRA on sanitized analyst writing examples. | Verify hardware support and compare the exported model with the training runtime. |
+| [Unsloth](https://github.com/unslothai/unsloth) | Library | Compare local inference in Unsloth Studio with LoRA or QLoRA training on sanitized examples. | Check support for the exact checkpoint and budget training memory separately from inference. |
 | [PEFT](https://github.com/huggingface/peft) | Library | Train and load small adapters against a frozen base. | Record the base revision, tokenizer and adapter as a unit. |
 | [TRL](https://github.com/huggingface/trl) | Library | Train on example outputs or pairs of reviewer preferences. | Split by incident family to avoid near-duplicate test cases. |
 | [Axolotl](https://github.com/axolotl-ai-cloud/axolotl) | Process | Keep training recipes in versioned configuration files. | Review the rendered chat template before a long run. |
@@ -83,6 +86,8 @@
 | [LibreChat](https://github.com/LibreChat-AI/LibreChat) | Service | Give a team a choice of approved model endpoints. | Check which providers, tools and file stores each role can reach. |
 | [AnythingLLM](https://github.com/Mintplex-Labs/anything-llm) | Service | Pilot document chat in a workspace. | Choose local embeddings and test workspace boundaries with two accounts. |
 | [OpenClaw](https://github.com/openclaw/openclaw) | Service | Route a personal assistant through messaging channels. | Treat every channel and extension as a separate data destination. |
+| [OpenBot (CopilotKit)](https://github.com/CopilotKit/OpenBot) | Service | Host a shared assistant workspace with a choice of model providers. | Verify how the deployed service reaches the model and where chats and attachments persist. |
+| [OpenBot (regnull)](https://github.com/regnull/openbot) | Service | Coordinate persistent assistants that can pass work to one another. | Test how memory and permissions follow a handoff between bots. |
 | [OpenBot (Robert Watkin)](https://github.com/robert-watkin/openbot) | Lab | Study a minimal configuration for a local chat turn. | Prototype scope. Check current capabilities before expecting a team console. |
 | [nanobot](https://github.com/HKUDS/nanobot) | Process | Inspect a small agent loop with configurable providers. | Start with a disposable workspace and no messaging integrations. |
 | [Hermes Agent](https://github.com/NousResearch/hermes-agent) | Process | Try a personal assistant that remembers work across sessions. | Give each analyst separate state and test the memory deletion path. |
@@ -147,6 +152,16 @@
 
 [Back to catalog](#project-catalog)
 
+## Computer use and coding agents
+
+| Project | Form | Where it helps | What to check |
+| --- | --- | --- | --- |
+| [NVIDIA-Labs Open Computer Agent (NOCA)](https://github.com/NVIDIA/NOCA) | Process | Evaluate desktop, browser and terminal automation inside an isolated test environment. | Check model routing and which screenshots or files are visible to each controller. |
+| [JCode (1jehuang)](https://github.com/1jehuang/jcode) | Process | Compare a Rust coding harness across multiple development sessions. | Distinguish harness memory from model memory and check the active provider in every session. |
+| [JCode (duymap)](https://github.com/duymap/jcode) | Process | Use an Ollama or LM Studio endpoint for a local terminal coding assistant. | Restrict file access to a disposable working copy and review proposed changes. |
+
+[Back to catalog](#project-catalog)
+
 ## MCP and interoperability
 
 | Project | Form | Where it helps | What to check |
@@ -160,6 +175,33 @@
 | [Splunk MCP Server 2](https://github.com/splunk/splunk-mcp-server2) | Lab | Evaluate an unofficial connector against a lab Splunk instance. | Constrain the search role and review results for sensitive fields. |
 | [GitHub MCP Server](https://github.com/github/github-mcp-server) | Service | Read internal issues or change history alongside a case. | Use read-only toolsets and check where the GitHub service runs. |
 | [A2A](https://github.com/a2aproject/A2A) | Standard | Exchange tasks and artifacts between independent agents. | Verify peer identity and explicitly approve what crosses a team boundary. |
+
+[Back to catalog](#project-catalog)
+
+## Agentic security testing frameworks
+
+Framework names link to evidence and research. [Read the evidence guide](guides/frameworks.md) for the difference between an incident report, a detection and a project listing.
+
+| Framework | Form | What the source establishes | Analyst check |
+| --- | --- | --- | --- |
+| [ARTEX](https://www.microsoft.com/en-us/security/blog/2026/11/25/what-defenders-need-to-know-artex-agentic-ai-framework-threat-actors-abuse/) | Reference | Microsoft documents misuse of this agentic testing framework in incidents. | Check the assessment window and affected assets. Multiple operators can use the same framework. |
+| [HexStrike AI](https://research.splunk.com/web/4557a3dc-8e46-4e58-995f-f3c8e85bc443/) | Reference | Splunk includes this MCP-connected framework in its HTTP user-agent detection. | A user-agent match can come from an authorized test. Verify the client identity and surrounding requests. |
+| [ArikExploit-AI](https://github.com/majidershadi/awesome-self-hosted-security-ai/blob/main/guides/frameworks.md#arikexploit-ai) | Reference | The publisher describes a self-hosted AI security testing platform. This entry is based on project metadata. | Verify the product identity in your inventory. The listing alone establishes no incident history. |
+| [Cairn](https://www.wiz.io/blog/agentic-attacks-artex-offensive-ai-frameworks) | Reference | Wiz reports seeing Cairn in incident investigations alongside other frameworks. | Separate evidence about a shared host from evidence about a specific session. |
+| [PentAGI](https://content.govdelivery.com/accounts/USDHSCISA/bulletins/434989d) | Reference | CISA names PentAGI in its advisory on abuse of agentic offensive frameworks. | Compare the reported time and scope with the approved assessment record before assigning an owner. |
+| [CyberStrikeAI](https://www.microsoft.com/en-us/security/blog/2026/12/21/beyond-artex-what-cyberstrikeai-teaches-defenders-about-agentic-offensive-frameworks/) | Reference | Microsoft analyzes activity linked to CyberStrikeAI. Some sources write Cyber Strike AI. | Keep the AI suffix when normalizing names. AWS lists CyberStrike separately. |
+| [Strix](https://research.splunk.com/web/4557a3dc-8e46-4e58-995f-f3c8e85bc443/) | Reference | Splunk documents Strix as a short label that can also match unrelated software. | Inspect the complete client string and corroborate it with identity or application logs. |
+| [CyberStrike](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-waf-detects-agentic-frameworks/) | Reference | AWS tracks this label separately from CyberStrike AI in its network reputation coverage. | Save the original label and the provider that assigned it before merging alerts. |
+| [RedAmon](https://www.extrahop.com/blog/new-frameworks-familiar-tools-examining-agentic-offensive-framework-infrastructure) | Reference | ExtraHop included RedAmon in a study of infrastructure associated with testing frameworks. | Check whether the source describes hosted files or observed activity involving your systems. |
+| [RedCell](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-network-firewall-agentic-offensive-frameworks/) | Reference | AWS Network Firewall includes RedCell in its framework indicator coverage. | Retain the provider and observation date. Confirm which service received the traffic. |
+| [ScopeWeaver](https://aws.amazon.com/about-aws/whats-new/2026/12/aws-waf-detects-agentic-frameworks/) | Reference | AWS includes ScopeWeaver in its framework-related IP reputation coverage. | Distinguish a request blocked at the edge from one that reached the application. |
+| [Xalgorix](https://www.extrahop.com/blog/new-frameworks-familiar-tools-examining-agentic-offensive-framework-infrastructure) | Reference | ExtraHop lists Xalgorix in its infrastructure survey. AWS also names it in network coverage. | Check dates and hosting changes before linking historical observations to a current address. |
+| [AutoHunter](https://www.extrahop.com/blog/new-frameworks-familiar-tools-examining-agentic-offensive-framework-infrastructure) | Reference | ExtraHop identified AutoHunter in a survey of servers carrying framework artifacts. | Where several products share a host, keep their evidence separate until a link is established. |
+| [Pojun](https://breach-signal.com/threat-actors/unit-42-agentic-offensive-frameworks-mitigations/) | Reference | A published summary of Unit 42 research includes the Pojun AI Pentest Framework. | Keep the report’s population and time period with any prevalence claim. |
+| [OpenHack v2](https://openhack.com/trust) | Reference | Review data handling for a local security dashboard backed by a configurable model provider. | Check which source excerpts can reach the chosen provider and which findings stay on the workstation. |
+| [Shannon](https://www.riskinsight-wavestone.com/en/2026/04/agentic-ai-for-offensive-security/) | Reference | Wavestone names Shannon in a review of AI security testing projects. | Distinguish the projects mentioned in the review from the one its authors benchmarked. |
+| [PentestGPT](https://www.usenix.org/conference/usenixsecurity24/presentation/deng) | Reference | A USENIX Security paper describes an academic evaluation of LLM-assisted testing. | Record the study year and experimental setting before drawing conclusions about a current deployment. |
+| [PentestAgent](https://arxiv.org/abs/2411.05185) | Reference | A research paper describes a framework named PentestAgent. | Use the paper title and authors to distinguish the research artifact from similarly named software. |
 
 [Back to catalog](#project-catalog)
 
@@ -208,6 +250,7 @@
 
 | Project | Form | Where it helps | What to check |
 | --- | --- | --- | --- |
+| [OpenShell](https://github.com/ai-openshell/openshell) | Service | Constrain filesystem, process and network access in an agent sandbox. | Verify blocked destinations and confirm that a denied action leaves an audit event. |
 | [Open Policy Agent](https://github.com/open-policy-agent/opa) | Service | Evaluate access decisions separately from the model. | Test deny cases and fail closed if policy cannot be evaluated. |
 | [OpenBao](https://github.com/openbao/openbao) | Service | Manage narrowly scoped service secrets outside prompts. | Verify lease revocation and redact errors and traces. |
 | [gVisor](https://github.com/gvisor/gvisor) | Process | Add isolation around document workers and temporary jobs. | Validate syscall compatibility and enforce network restrictions separately. |

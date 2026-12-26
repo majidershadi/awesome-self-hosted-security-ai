@@ -2,7 +2,7 @@
 
 # Awesome Self-Hosted Security AI
 
-[Browse the catalog](CATALOG.md) · [Choose hardware](guides/hardware.md) · [Compare retrieval methods](guides/knowledge.md) · [Review a sample case](guides/case-review.md) · [Download the CSV](catalog.csv)
+[Browse the catalog](CATALOG.md) · [Run a model in RAM](guides/ram-inference.md) · [Choose hardware](guides/hardware.md) · [Compare retrieval methods](guides/knowledge.md) · [Review a sample case](guides/case-review.md) · [Download the CSV](catalog.csv)
 
 An analyst opens a ticket after a collector falls silent. A model can write a convincing paragraph about the outage in seconds. Can it point to the last event, distinguish a planned change from a confirmed cause, and say which part of the timeline is still missing?
 
@@ -16,16 +16,36 @@ That’s the test behind this collection. It covers the pieces you can run in-ho
 | --- | --- |
 | [Models](CATALOG.md#models) | Qwen, Gemma, gpt-oss, Granite, BGE-M3 |
 | [Inference](CATALOG.md#inference) | Ollama, llama.cpp, vLLM, SGLang, MLX LM |
-| [Memory and training](CATALOG.md#memory-and-training) | KTransformers, LMCache, Unsloth, Axolotl, LlamaFactory |
+| [Memory and training](CATALOG.md#memory-and-training) | Colibri, MoE-Infinity, KTransformers, PowerInfer, LMCache, Unsloth, Axolotl |
 | [Chat and assistants](CATALOG.md#chat-and-assistants) | Open WebUI, LibreChat, OpenClaw, OpenBot, Hermes Agent |
 | [Document processing and search](CATALOG.md#document-processing-and-search) | Docling, OCRmyPDF, pgvector, Qdrant, OpenSearch |
 | [Knowledge and retrieval](CATALOG.md#knowledge-and-retrieval) | Haystack, GraphRAG, LightRAG, KAG, CAG |
 | [Agents and harnesses](CATALOG.md#agents-and-harnesses) | NullShift, LangGraph, Deep Agents, Pydantic AI, DeerFlow |
+| [Computer use and coding agents](CATALOG.md#computer-use-and-coding-agents) | NVIDIA-Labs Open Computer Agent (NOCA), JCode by 1jehuang and duymap |
 | [MCP and interoperability](CATALOG.md#mcp-and-interoperability) | MCP SDK, ContextForge, Grafana, OpenSearch, Splunk, A2A |
+| [Agentic security testing frameworks](CATALOG.md#agentic-security-testing-frameworks) | ARTEX, HexStrike AI, ArikExploit-AI, OpenHack v2, Shannon, Cairn, PentAGI, CyberStrikeAI, Strix |
 | [Security evidence](CATALOG.md#security-evidence) | Wazuh, Zeek, Sigma, OCSF, MISP, OpenCTI |
 | [Cases and reporting](CATALOG.md#cases-and-reporting) | DFIR-IRIS, OWASP Faction, DefectDojo, SysReptor, Dradis CE |
 | [Isolation and governance](CATALOG.md#isolation-and-governance) | OPA, OpenBao, gVisor, Presidio, Cosign |
 | [Evaluation and observability](CATALOG.md#evaluation-and-observability) | SOCBench, Ragas, Langfuse, Phoenix, OpenTelemetry |
+
+## Large models on a small GPU
+
+With 32 GiB of RAM and 4 GiB of VRAM, try a quantized model on the CPU first. At a 4,096-token context, the example 14B file and its attention cache total roughly **9.01 GiB**. The 30B mixture-of-experts example comes to **17.70 GiB**. Both need additional memory for the runtime and operating system.
+
+The [RAM inference walkthrough](guides/ram-inference.md) covers a CPU-only run, a small GPU split, keeping experts in RAM and reading Ollama’s placement report. The [offline calculator](#offline-explorer) includes both model presets so you can change context length and concurrency.
+
+If even system RAM is tight, [Colibri by JustVugg](guides/ram-inference.md#colibri-on-windows) can keep frequently used experts in memory and read others from storage for supported models. Try its hardware check before downloading weights.
+
+## Which assistant do you mean?
+
+Several projects share the names JCode and OpenBot. The [assistant comparison](guides/knowledge.md#desktop-coding-and-chat-assistants) distinguishes them by maintainer and explains how NVIDIA NOCA handles desktop access and model routing.
+
+## When a framework name appears in an alert
+
+An analyst finds **HexStrike AI** in a web log during an approved assessment. The name is a clue. To decide whether that request belongs to the exercise, the analyst still needs the testing window, the source identity and the service that received it.
+
+The [framework reference](guides/frameworks.md) separates incident reports about **ARTEX** and **CyberStrikeAI** from network reputation labels, published research and project listings such as **ArikExploit-AI**. The [catalog category](CATALOG.md#agentic-security-testing-frameworks) gives each name a source and a question to ask during review. In the [offline explorer](#offline-explorer), select **Reference** under **Form**.
 
 ## Compare local models
 
@@ -83,7 +103,7 @@ These are design sketches. Each integration needs a compatibility check for your
 
 | Question | Practical answer |
 | --- | --- |
-| Can I use system RAM when VRAM runs out? | Yes, for selected workloads. Moving weights, moving attention state and splitting compute have different costs. [Work through an 8B example](guides/hardware.md#work-the-numbers). |
+| Can I use system RAM when VRAM runs out? | Yes. [Compare CPU and mixed placement on 14B and 30B models](guides/ram-inference.md) or [work through the memory calculation](guides/hardware.md#work-the-numbers). |
 | Can I train the assistant to know our policies? | Retrieve the current policy by revision. Consider adapters for stable behavior, such as a recurring report format. [Compare fine-tuning options](guides/hardware.md#when-to-fine-tune). |
 | What if similar names belong to different hosts? | Use exact identifiers first. Add graph relationships when the answer depends on ownership at a particular time. [Compare RAG, GraphRAG, KAG and CAG](guides/knowledge.md). |
 | Does every step need an agent? | A fixed sequence is easier to audit. Let an agent choose a next step only where the choice has measurable value. [Design the harness and MCP boundary](guides/knowledge.md#tools-and-agents). |
@@ -97,7 +117,7 @@ For spreadsheets or your own dashboard, use [catalog.csv](catalog.csv). The [con
 
 ## About this collection
 
-The focus is defensive security operations, evidence handling and reporting. Inclusion reflects the project’s relevance to that work. The catalog links to upstream projects and model cards so that you can check releases, deployment requirements and terms at the source. The examples use fictional data.
+The focus is defensive security operations, evidence handling and reporting. The catalog links to upstream projects and model cards for deployment information. Framework references link to advisories, research and evidence notes. The examples use fictional data.
 
 Inspired by Ed Marcavage’s [Awesome Security Agent Harnesses](https://github.com/Ed-Marcavage/awesome-security-agent-harnesses). This collection follows a case from the workstation to the reviewer’s desk.
 

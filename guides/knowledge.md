@@ -44,7 +44,25 @@ A chat interface handles the conversation. An agent can choose the next action. 
 | Multiple research steps | [Deep Agents](https://github.com/langchain-ai/deepagents), [DeerFlow](https://github.com/bytedance/deer-flow) | Bound time, files, tools and delegation for each subtask. |
 | A SOC-oriented reference | [NullShift](https://github.com/hegazi-sec/nullshift), [SOCBench](https://github.com/DeepTempo/socbench) | Inspect a triage workflow in the first project and compare evaluation ideas in the second. |
 
-### Give MCP a narrow job
+For agentic security testing frameworks, see the [separate framework reference](frameworks.md). It covers how to interpret names such as ARTEX or HexStrike AI in a case record and how to verify the scope of an approved assessment.
+
+## Desktop, coding and chat assistants
+
+Before sharing a case, decide what the assistant needs to see. A chat service might need only a redacted paragraph. A desktop agent could also see open windows, notification previews and clipboard contents. A coding assistant may have access to files outside the current editor tab.
+
+| Project | What distinguishes it | First review |
+| --- | --- | --- |
+| [NVIDIA-Labs Open Computer Agent (NOCA)](https://docs.nvidia.com/noca/docs/overview) | Separate controllers cover the desktop, browser and terminal. The agent runs with OpenShell. | Start with a clean test desktop. Verify the [inference endpoint](https://docs.nvidia.com/noca/docs/docs/inference) for each role before sending screenshots. |
+| [OpenShell](https://github.com/ai-openshell/openshell) | A runtime for applying file, process and network policies to agents. | Try one permitted file and one restricted file with synthetic content. Check that the recorded decision matches the policy. |
+| [JCode by 1jehuang](https://github.com/1jehuang/jcode) | A Rust harness designed for several coding sessions. | Account for the model server separately when comparing memory use. |
+| [JCode by duymap](https://github.com/duymap/jcode) | A terminal assistant with local Ollama and LM Studio options. | Confirm which directory it can edit and review the resulting diff. |
+| [OpenBot by CopilotKit](https://github.com/CopilotKit/OpenBot) | A self-hostable assistant workspace with configurable providers. | Verify that attachments and model calls follow the same retention rules. |
+| [OpenBot by regnull](https://github.com/regnull/openbot) | Persistent bots can hand off tasks and retain memory. | Check whether access to an old case survives a role change. |
+| [OpenBot by Robert Watkin](https://github.com/robert-watkin/openbot) | A small reference implementation for a local chat turn. | Confirm the current release supports the interaction you need. |
+
+Keep the project owner in an inventory entry. A label such as “OpenBot” alone cannot tell a reviewer which product processed the conversation.
+
+## Give MCP a narrow job
 
 [Model Context Protocol](https://modelcontextprotocol.io/docs/tutorials/security/security_best_practices) standardizes how a host connects to tools and context. [Agent2Agent](https://github.com/a2aproject/A2A) concerns communication between agents. Neither can decide whether a particular analyst is entitled to a particular case. That decision belongs to your services.
 

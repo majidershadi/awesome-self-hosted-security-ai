@@ -16,12 +16,14 @@ The source is [catalog.csv](catalog.csv). Reuse an existing layer where possible
 | --- | --- |
 | layer | The section where the reader would look first |
 | name | The upstream display name |
-| form | Weights, Process, Service, Library, Lab or Standard |
-| url | A direct HTTPS link to the publisher |
-| use | One sentence about a practical task |
+| form | Weights, Process, Service, Library, Lab, Standard or Reference |
+| url | A direct HTTPS link to the publisher or supporting research |
+| use | One practical task or what the reference establishes |
 | check | One specific trade-off or verification step |
 
 Quote fields containing commas. Keep the text plain so that it works in a spreadsheet, Markdown table and browser. If you add a layer, include it in the navigation table in [README.md](README.md).
+
+Use **Reference** for the **Agentic security testing frameworks** category. Link to a defensive advisory, research paper or evidence note. Describe what the source establishes and identify a check an analyst can perform. One report may cover multiple names. Keep each name unique and add it to the [framework guide](guides/frameworks.md) under the appropriate evidence type. A project listing alone cannot establish misuse.
 
 From the repository root, use Python 3.10 or later. The build uses the standard library.
 

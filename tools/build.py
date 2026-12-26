@@ -14,6 +14,7 @@ from compare import compare
 
 ROOT = Path(__file__).resolve().parents[1]
 FIELDS = ["layer", "name", "form", "url", "use", "check"]
+REFERENCE_LAYER = "Agentic security testing frameworks"
 FORMS = {
     "Weights": "a downloadable model checkpoint",
     "Process": "a program that can run on one machine",
@@ -21,6 +22,7 @@ FORMS = {
     "Library": "a component to embed in an application",
     "Lab": "a research reference, prototype or integration to study first",
     "Standard": "a protocol, schema or reference dataset",
+    "Reference": "a framework documented for defensive review",
 }
 
 
@@ -29,7 +31,7 @@ def slug(value):
 
 
 def load_rows():
-    names, urls = set(), set()
+    names, urls = set(), {}
     with (ROOT / "catalog.csv").open(encoding="utf-8", newline="") as src:
         reader = csv.DictReader(src)
         if reader.fieldnames != FIELDS:
@@ -49,10 +51,14 @@ def load_rows():
                 or re.search(r"[\s()]", row["url"])):
             raise ValueError(f"Expected a direct HTTPS URL on line {line}")
         name, link = row["name"].casefold(), row["url"].rstrip("/").casefold()
-        if name in names or link in urls:
+        reference = row["form"] == "Reference"
+        if reference != (row["layer"] == REFERENCE_LAYER):
+            raise ValueError(f"Check framework reference classification on line {line}")
+        # A single advisory may discuss several distinct frameworks.
+        if name in names or (link in urls and not (reference and urls[link] == "Reference")):
             raise ValueError(f"Duplicate name or source on line {line}")
         names.add(name)
-        urls.add(link)
+        urls[link] = row["form"]
     return rows
 
 
@@ -71,7 +77,14 @@ def pages(rows):
           " · ".join(f"[{k}](#{slug(k)}) ({len(v)})" for k, v in groups.items()), "",
           " | ".join(f"**{k}** means {v}" for k, v in FORMS.items()).replace(" | ", ". ") + ".", ""]
     for layer, entries in groups.items():
-        md += ["## " + layer, "", "| Project | Form | Where it helps | What to check |", "| --- | --- | --- | --- |"]
+        md += ["## " + layer, ""]
+        if layer == REFERENCE_LAYER:
+            md += ["Framework names link to evidence and research. [Read the evidence guide](guides/frameworks.md) "
+                   "for the difference between an incident report, a detection and a project listing.", "",
+                   "| Framework | Form | What the source establishes | Analyst check |"]
+        else:
+            md.append("| Project | Form | Where it helps | What to check |")
+        md.append("| --- | --- | --- | --- |")
         for row in entries:
             md.append("| [{name}]({url}) | {form} | {use} | {check} |".format(**row))
         md += ["", "[Back to catalog](#project-catalog)", ""]
